@@ -62,11 +62,10 @@
     ["rocket", "Roadmap", "From the first hotels to a national service"],
   ];
   S.push({
-    id: "outline", eyebrow: "Outline", title: "Our defense in six parts", steps: 0,
-    html: `<svg class="ol-thread" viewBox="0 0 1712 640" preserveAspectRatio="none"><path d="M 140 150 H 1570 C 1660 150, 1660 470, 1570 470 H 140" /></svg>
-    <div class="ol-grid">${parts.map(([ic, t, d], i) => `
-      <div class="card ol-card"><div class="ol-top"><span class="badge">${i + 1}</span><span class="label">Part ${i + 1}</span>${I(ic, "ol-ic")}</div>
-      <h3>${t}</h3><p>${d}</p></div>`).join("")}</div>`,
+    id: "outline", eyebrow: "Outline", title: "Our presentation in six parts", steps: 0,
+    html: `<div class="ol-wrap"><div class="ol"><div class="ol-rail"><i></i></div>${parts.map(([ic, t, d], i) => `
+      <div class="ol-step"><span class="badge ol-num">0${i + 1}</span>
+      <div class="ol-txt">${I(ic, "ol-ic")}<h3>${t}</h3><p>${d}</p></div></div>`).join("")}</div></div>`,
   });
 
   // ── 3 · The problem ────────────────────────────────────────────────────────

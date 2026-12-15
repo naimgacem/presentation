@@ -28,14 +28,17 @@
 .cv-langs { margin-top: 60px; font-size: 20px; color: var(--muted); position: relative; }
 
 /* 2 · Outline */
-.ol-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 40px; padding-top: 30px; }
-.ol-card { min-height: 270px; }
-.ol-top { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
-.ol-top .ol-ic { margin-left: auto; font-size: 46px; color: var(--accent); }
-.ol-card h3 { font-size: 36px; }
-.ol-card p { font-size: 24px; }
-.ol-thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.ol-thread path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; opacity: 0.5; }
+.ol-wrap { height: 100%; display: flex; align-items: center; }
+.ol { position: relative; width: 100%; display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 40px; margin-top: -40px; }
+/* The rail runs from the centre of the first number to the centre of the last, behind the numbers only. */
+.ol-rail { position: absolute; top: 37px; height: 2px; left: 38px; right: calc((100% - 200px) / 6 - 38px); }
+.ol-rail i { display: block; height: 100%; background: color-mix(in srgb, var(--accent) 55%, transparent); transform-origin: 0 50%; }
+.ol-step { position: relative; }
+.ol-step .ol-num { position: relative; width: 76px; height: 76px; font-size: 26px; letter-spacing: 0.02em; }
+.ol-txt { margin-top: 38px; padding-top: 30px; border-top: 1px solid var(--line); }
+.ol-txt .ol-ic { display: block; font-size: 42px; color: var(--accent); }
+.ol-txt h3 { margin: 20px 0 12px; font-family: var(--font-display); font-weight: 600; font-size: 31px; line-height: 1.15; min-height: 2.3em; }
+.ol-txt p { margin: 0; font-size: 21px; line-height: 1.45; color: var(--muted); }
 
 /* 3 · Problem */
 .pb-wrap { display: grid; grid-template-columns: 1fr 900px; gap: 60px; height: 470px; }

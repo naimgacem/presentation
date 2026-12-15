@@ -103,9 +103,10 @@
 
   // ── 2 · Outline: six tiles flip up ──
   M.outline = (el, T) => {
-    K.wipe(T, T.q(".ol-thread"), "body", { duration: 2.0 });
-    T.tl.from(T.qa(".ol-card"), { opacity: 0, rotationX: -90, y: 60, transformOrigin: "50% 0%", transformPerspective: 1200, duration: 0.85, stagger: 0.11, ease: "back.out(1.3)" }, "body");
-    T.qa(".ol-card").forEach((c, i) => shine(T, c, 1.2 + i * 0.11, 0.8));
+    // Clean and flat: the rail draws, each number lights up as the rail reaches it, its text rises.
+    T.tl.from(T.q(".ol-rail i"), { scaleX: 0, duration: 1.35, ease: "none" }, "body+=0.15");
+    T.tl.from(T.qa(".ol-num"), { scale: 0.5, opacity: 0, duration: 0.5, stagger: 0.27, ease: "back.out(2)" }, "body");
+    T.tl.from(T.qa(".ol-txt"), { y: 28, opacity: 0, duration: 0.65, stagger: 0.27, ease: "power3.out" }, "body+=0.2");
   };
 
   // ── 3 · Problem: the calm story, plus red shock rings when each channel fails ──

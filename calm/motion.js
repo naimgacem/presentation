@@ -48,9 +48,10 @@
 
   // 2 · Outline: a thread runs through the six parts.
   M.outline = (el, T) => {
-    K.wipe(T, T.q(".ol-thread"), "body", { duration: 1.8 });
-    T.tl.from(T.qa(".ol-card"), { y: 40, opacity: 0, scale: 0.96, duration: 0.7, stagger: 0.12, ease: E.out }, "body");
-    pop(T, T.qa(".ol-card .badge"), "body+=0.3", { stagger: 0.12 });
+    // The rail draws left to right; each number appears as the rail reaches it, then its text rises.
+    T.tl.from(T.q(".ol-rail i"), { scaleX: 0, duration: 1.25, ease: "none" }, "body+=0.15");
+    T.tl.from(T.qa(".ol-num"), { scale: 0.6, opacity: 0, duration: 0.45, stagger: 0.25, ease: E.back }, "body");
+    T.tl.from(T.qa(".ol-txt"), { y: 24, opacity: 0, duration: 0.6, stagger: 0.25, ease: E.out }, "body+=0.2");
   };
 
   // 3 · Problem: the day of the lost wallet, hour by hour.
