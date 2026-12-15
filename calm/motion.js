@@ -266,7 +266,6 @@
     const s1 = T.qa('.mk-s[data-k="1"]'), s2 = T.qa('.mk-s[data-k="2"]');
     tl.set([...s1, ...s2], { opacity: 0, x: -30 }, 0);
     tl.set(T.qa(".dz-pin"), { opacity: 0 }, 0);
-    tl.set(T.q(".mk-legend"), { opacity: 0, y: 30 }, 0);
     T.step();
     tl.to(s1, { opacity: 1, x: 0, duration: 0.6, stagger: 0.25 });
     tl.from(T.qa(".mk-ring-fg"), { strokeDasharray: "0 201", duration: 1.2, stagger: 0.25, ease: E.io }, "<");
@@ -279,7 +278,6 @@
       tl.from(p.querySelector(".dz-dot"), { y: -80, duration: 0.6, ease: "bounce.out" }, "<");
       tl.from(p.querySelector(".dz-label"), { opacity: 0, x: -10, duration: 0.4 }, "<0.4");
     });
-    tl.to(T.q(".mk-legend"), { opacity: 1, y: 0, duration: 0.6 }, "<0.2");
     T.loop(() => el.querySelectorAll(".dz-ripple").forEach((r, i) => gsap.fromTo(r, { scale: 0.6, opacity: 0.9, transformOrigin: "50% 50%" }, { scale: 2.6, opacity: 0, duration: 2, repeat: -1, delay: i * 0.5, ease: "power1.out" })));
   };
 

@@ -325,7 +325,6 @@
       </div>
       <div class="mk-right">
         ${map([["algiers", "Algiers", "l"], ["bouira", "Bouira", "r"], ["adrar", "Adrar", "r"]], "mk-map")}
-        <div class="mk-legend card"><b>Open everywhere</b><span>The platform works across Algeria, from any phone.</span><b class="accent">Promotion starts in three areas</b><span>Bouira, Algiers and Adrar, with hotels as the first business customers.</span></div>
       </div>
     </div>`,
   });

@@ -62,7 +62,6 @@ body.reduced .stage::before { animation: none; }
 .v-wow .rv-pack.mid { border-color: #8fe3b6; box-shadow: 0 0 30px -6px rgba(143, 227, 182, 0.5); }
 .v-wow .cs-ph.on { outline-color: #8fe3b6; box-shadow: 0 0 40px -10px rgba(143, 227, 182, 0.6); }
 .v-wow .ar-status span.on { background: rgba(226, 180, 80, 0.16); }
-.v-wow .mk-legend { background: rgba(8, 28, 20, 0.94); right: auto; left: -10px; bottom: 0; width: 340px; }
 
 /* Effects added by wow/motion.js (transform and opacity only) */
 .spark { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #ffe7a6; box-shadow: 0 0 12px 3px rgba(226, 180, 80, 0.8); pointer-events: none; z-index: 5; }

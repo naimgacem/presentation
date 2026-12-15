@@ -268,9 +268,6 @@
 .dz-dot { fill: var(--gold); stroke: #fff; stroke-width: 4; }
 .dz-ripple { fill: none; stroke: var(--gold); stroke-width: 3; opacity: 0; }
 .dz-label { font-size: 40px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 8px; }
-.mk-legend { position: absolute; right: 0; bottom: 30px; width: 400px; padding: 20px 24px; display: flex; flex-direction: column; }
-.mk-legend b { font-size: 22px; }
-.mk-legend span { font-size: 19px; color: var(--muted); margin-bottom: 8px; line-height: 1.3; }
 
 /* 13 · Competition */
 .cp-wrap { display: grid; grid-template-columns: 900px 1fr; gap: 50px; height: 100%; }
