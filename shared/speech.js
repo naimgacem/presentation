@@ -103,15 +103,9 @@ window.SPEECH = {
   ] },
   canvas: { speaker: "Hocine", lines: [
     "Here is the whole model on one page.",
-    "Partners: hotels, a courier, Chargily, and Algerian hosts.",
-    "Activities: running the platform and signing hotels.",
-    "Resources: the engine and the pool of reports.",
-    "Our value: the platform does the comparing for its users.",
-    "Relationships: self-service and alerts.",
-    "Channels: the web and hotel QR codes.",
-    "Our customers: hotel guests and owners pay; finders and hotels use it for free.",
-    "Costs: about eighteen thousand three hundred dinars a month for the pilot.",
-    "And revenue: hotel deliveries first, then unlocks.",
+    "Partners: hotels, a courier, Chargily, and Algerian hosts. Activities: running the platform and signing hotels. Resources: the engine and the pool of reports.",
+    "Our value: the platform does the comparing for its users. Relationships: self-service and alerts. Channels: the web and hotel QR codes. Our customers: hotel guests and owners pay; finders and hotels use it for free.",
+    "Costs: about eighteen thousand three hundred dinars a month for the pilot. And revenue: hotel deliveries first, then unlocks.",
   ] },
   roadmap: { speaker: "Hocine", lines: [
     "Our roadmap. Today, the prototype is built and measured.",

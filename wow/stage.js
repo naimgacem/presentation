@@ -6,6 +6,8 @@
 window.FIELD = (function () {
   const W = 1920, H = 1080, LINK = 150, LINK2 = LINK * LINK;
   let cv, ctx, dots = [], swarm = [], warp = 0, warpTarget = 0, running = true, form = null, last = 0;
+  // Presence of the network: lvl scales its brightness, spd its drift. Both ease to their targets.
+  let lvl = 0.65, lvlTarget = 0.65, spd = 1, spdTarget = 1, dim = 1;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const BINS = 4; // alpha buckets for the links and the swarm
 
@@ -15,7 +17,7 @@ window.FIELD = (function () {
     cv.width = W; cv.height = H;
     stage.prepend(cv);
     ctx = cv.getContext("2d", { alpha: true });
-    for (let i = 0; i < 95; i++) dots.push({ x: rnd(0, W), y: rnd(0, H), vx: rnd(-0.22, 0.22), vy: rnd(-0.18, 0.18), r: rnd(1.1, 2.4), gold: Math.random() < 0.16 });
+    for (let i = 0; i < 95; i++) dots.push({ x: rnd(0, W), y: rnd(0, H), vx: rnd(-0.22, 0.22), vy: rnd(-0.18, 0.18), r: rnd(1.1, 2.4), gold: false });
     for (let i = 0; i < 1100; i++) swarm.push({ x: 0, y: 0, tx: 0, ty: 0, a: 0, s: rnd(2, 3.4), d: rnd(0, 1), on: false });
     document.addEventListener("visibilitychange", () => { running = !document.hidden; });
     requestAnimationFrame(frame);
@@ -27,7 +29,7 @@ window.FIELD = (function () {
     off.width = w; off.height = h;
     const c = off.getContext("2d");
     c.fillStyle = "#fff";
-    c.font = `700 ${size}px "Segoe UI Variable Display", "Segoe UI", sans-serif`;
+    c.font = `700 ${size}px "Sabtou Arabic", "Segoe UI Variable Display", "Segoe UI", sans-serif`; // Arabic letters only come from "Sabtou Arabic"
     c.textBaseline = "middle"; c.textAlign = "center";
     c.fillText(text, w / 2, h / 2);
     const data = c.getImageData(0, 0, w, h).data, pts = [];
@@ -56,10 +58,12 @@ window.FIELD = (function () {
     if (!running) { last = now; return; }
     const dt = Math.min(3, (now - (last || now)) / 16.67); last = now;
     warp += (warpTarget - warp) * Math.min(1, 0.12 * dt);
+    lvl += (lvlTarget * dim - lvl) * Math.min(1, 0.04 * dt);
+    spd += (spdTarget - spd) * Math.min(1, 0.04 * dt);
     ctx.clearRect(0, 0, W, H);
 
     // move
-    const sp = (1 + warp * 30) * dt;
+    const sp = (spd + warp * 30) * dt;
     for (const d of dots) {
       d.x += d.vx * sp; d.y += d.vy * sp;
       if (d.x < -30) d.x += W + 60; else if (d.x > W + 30) d.x -= W + 60;
@@ -78,12 +82,12 @@ window.FIELD = (function () {
       }
       ctx.lineWidth = 1;
       const fade = 1 - warp * 2;
-      for (let k = 0; k < BINS; k++) { ctx.strokeStyle = `rgba(127, 211, 168, ${(0.16 * (1 - k / BINS)) * fade})`; ctx.stroke(paths[k]); }
+      for (let k = 0; k < BINS; k++) { ctx.strokeStyle = `rgba(127, 211, 168, ${(0.16 * (1 - k / BINS)) * fade * lvl})`; ctx.stroke(paths[k]); }
     }
 
     // dots (and streaks while the camera moves)
     for (const gold of [false, true]) {
-      const color = gold ? "rgba(232, 188, 92, 0.85)" : "rgba(168, 240, 200, 0.7)";
+      const color = gold ? `rgba(232, 188, 92, ${0.85 * lvl})` : `rgba(168, 240, 200, ${0.7 * Math.max(lvl, warp)})`;
       if (warp > 0.04) {
         const st = new Path2D();
         for (const d of dots) if (d.gold === gold) { st.moveTo(d.x, d.y); st.lineTo(d.x - d.vx * warp * 90, d.y - d.vy * warp * 90); }
@@ -117,6 +121,10 @@ window.FIELD = (function () {
 
   return {
     init, gather, release,
+    // mood(level, speed): 1, 1 is the full network; dense slides ask for a faint, almost still one.
+    mood(level, speed) { lvlTarget = level; spdTarget = speed; },
+    // dimmed(on): projector mode halves the network.
+    dimmed(on) { dim = on ? 0.5 : 1; },
     warp(on) { warpTarget = on ? 1 : 0; },
     pause(p) { running = !p; if (p && ctx) ctx.clearRect(0, 0, W, H); },
   };

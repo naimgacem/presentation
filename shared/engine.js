@@ -11,6 +11,7 @@
  *
  * Keys: → Space PageDown next · ← PageUp back · Home first · End last · number+Enter jump
  *       O overview · P presenter window · B black · F fullscreen · M reduced motion
+ *       K projector mode (stronger contrast, quieter background) · L English ⇄ Arabic
  *       T restart timer · A appendix · Esc close the overview
  */
 (function () {
@@ -25,8 +26,8 @@
   // Interface text: English unless lang.js loaded the Arabic deck (window.LANG = "ar").
   const AR = window.LANG === "ar";
   const TXT = AR
-    ? { foot: "مناقشة مذكرة ماستر · تخصص الذكاء الاصطناعي · 2025/2026", appendix: "الملحق · تفاصيل داعمة", back: "↩ العودة إلى الملحق", reduced: "حركة مخففة", full: "حركة كاملة", timer: "أُعيد تشغيل المؤقت" }
-    : { foot: "Master's thesis defense · Specialty IA · 2025/2026", appendix: "Appendix · supporting details", back: "↩ Back to the appendix", reduced: "Reduced motion", full: "Full motion", timer: "Timer restarted" };
+    ? { foot: "مناقشة مذكرة ماستر · تخصص الذكاء الاصطناعي · 2025/2026", appendix: "الملحق · تفاصيل داعمة", back: "↩ العودة إلى الملحق", reduced: "حركة مخففة", full: "حركة كاملة", timer: "أُعيد تشغيل المؤقت", projOn: "وضع جهاز العرض: مفعّل", projOff: "وضع جهاز العرض: متوقف" }
+    : { foot: "Master's thesis defense · Specialty IA · 2025/2026", appendix: "Appendix · supporting details", back: "↩ Back to the appendix", reduced: "Reduced motion", full: "Full motion", timer: "Timer restarted", projOn: "Projector mode on", projOff: "Projector mode off" };
 
   const root = document.getElementById("deck");
   const viewport = document.createElement("div");
@@ -152,8 +153,8 @@
     const to = els[i];
     to.classList.add("current");
     build(i);
-    step = opts.final ? stepsOf(i) : Math.min(k, stepsOf(i));
-    const instant = opts.final || step > 0 || MODE === "static";
+    step = opts.final || SLIDES[i].appendix ? stepsOf(i) : Math.min(k, stepsOf(i));
+    const instant = opts.final || step > 0 || SLIDES[i].appendix || MODE === "static";
     tl.seek(instant ? pos(step) : 0, true);
     // begin() starts the slide's own animation; a transition may call it early (while the camera lands).
     let begun = false;
@@ -273,6 +274,7 @@
     else if (k === "t" || k === "T") { timer.start = Date.now(); toast(TXT.timer); publish(); }
     else if (k === "a" || k === "A") go(MAIN, 0);
     else if (k === "l" || k === "L") switchLanguage();
+    else if (k === "k" || k === "K") { setProjector(!document.body.classList.contains("projector")); toast(document.body.classList.contains("projector") ? TXT.projOn : TXT.projOff); }
   });
   viewport.addEventListener("click", (e) => { if (!e.target.closest("[data-goto], .overview")) next(); });
   viewport.addEventListener("contextmenu", (e) => { e.preventDefault(); prev(); });
@@ -283,6 +285,13 @@
     if (AR) u.searchParams.delete("lang"); else u.searchParams.set("lang", "ar");
     u.hash = "#/" + (cur + 1) + (step ? "/" + step : "");
     location.replace(u.href);
+  }
+
+  // K: projector mode. Stronger text and borders, a quieter background; remembered across reloads (and the L switch).
+  function setProjector(on) {
+    document.body.classList.toggle("projector", on);
+    try { localStorage.setItem("sabtou-projector", on ? "1" : "0"); } catch (e) {}
+    STAGE.projector && STAGE.projector(on);
   }
 
   function toast(t) {
@@ -299,11 +308,19 @@
   const startStep = m && m[2] ? +m[2] : 0;
   if (MODE === "static") document.documentElement.classList.add("static");
   if (STAGE.init) STAGE.init(stage, els, SLIDES, { reduced, mode: MODE });
+  if (MODE !== "static") { let p = false; try { p = localStorage.getItem("sabtou-projector") === "1"; } catch (e) {} if (p) setProjector(true); }
   // Decode every picture now, so no slide stalls the first time it shows a screenshot.
-  stage.querySelectorAll("img").forEach((im) => { im.decoding = "async"; if (im.decode) im.decode().catch(() => {}); });
-  go(startAt, startStep, { final: MODE === "static" });
-  // The presenter's preview frame follows the hash.
-  if (MODE === "static") addEventListener("hashchange", () => { const h = location.hash.match(/#\/(\d+)/); if (h && +h[1] - 1 !== cur) go(+h[1] - 1, 0, { final: true }); });
-  window.__deck = { go, next, prev, get cur() { return cur; }, get step() { return step; }, get tl() { return tl; }, get marks() { return marks.slice(); }, steps: stepsOf, count: SLIDES.length, main: MAIN };
-  window.__ready = true;
+  stage.querySelectorAll("img").forEach((im) => { im.decoding = "async"; });
+  function start() {
+    go(startAt, startStep, { final: MODE === "static" });
+    // The presenter's preview frame follows the hash.
+    if (MODE === "static") addEventListener("hashchange", () => { const h = location.hash.match(/#\/(\d+)/); if (h && +h[1] - 1 !== cur) go(+h[1] - 1, 0, { final: true }); });
+    window.__deck = { go, next, prev, get cur() { return cur; }, get step() { return step; }, get tl() { return tl; }, get marks() { return marks.slice(); }, steps: stepsOf, count: SLIDES.length, main: MAIN };
+    window.__ready = true;
+  }
+  // Arabic: build once the bundled Arabic font is ready, so titles split and diagrams measure with the right glyphs.
+  // Pictures are decoded first, so zooms into screenshots measure their real size even on a direct jump.
+  const waits = [...stage.querySelectorAll("img")].map((im) => (im.decode ? im.decode().catch(() => {}) : null));
+  if (AR && document.fonts) waits.push(...[400, 600, 700].map((w) => document.fonts.load(`${w} 40px "Sabtou Arabic"`, "ب").catch(() => {})));
+  Promise.all(waits).then(start, start);
 })();

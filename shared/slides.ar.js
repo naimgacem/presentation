@@ -140,9 +140,9 @@
         ${how.map(([ic, t, d], i) => `<div class="hw-step" data-k="${i + 1}"><span class="badge">${i + 1}</span><div><h3>${I(ic)} ${t}</h3><p>${d}</p></div></div>`).join("")}
         <div class="tiny hw-note">وتسير العملية بالطريقة نفسها حين يُبلّغ من عثر على الغرض أولًا.</div>
       </div>
-      <div class="hw-screen shot browser">
+      <div class="hw-screen shot browser"><div class="hw-view"><div class="hw-layer zm">
         ${how.map(([, , , f], i) => `<img class="hw-img" data-k="${i + 1}" src="${A("shot-" + f + ".png")}" alt="">`).join("")}
-      </div>
+      </div></div></div>
     </div>`,
   });
 
@@ -221,7 +221,7 @@
     id: "reward", part: 2, eyebrow: "06 — مكافأة من عثر على الغرض", title: "مكافأة تشكر من عثر على الغرض، ولا مزايدة على صاحبه", steps: 2,
     html: `
     <div class="rw-wrap">
-      <div class="rw-left"><div class="shot rw-shot"><img src="${A("shot-reward-claims.png")}" alt=""></div><div class="caption">هاتف واحد ومطالبتان: الدليل هو الحَكَم، لا المال</div></div>
+      <div class="rw-left"><div class="shot rw-shot"><div class="rw-layer zm"><img src="${A("shot-reward-claims.png")}" alt=""></div></div><div class="caption">هاتف واحد ومطالبتان: الدليل هو الحَكَم، لا المال</div></div>
       <div class="rw-right">
         <div class="card rw-risk"><span class="label lost">الخطر</span>
           <p>لو اختار كل صاحب غرض المبلغ بنفسه، لتحوّلت المطالبتان إلى مزاد:</p>
@@ -518,7 +518,7 @@
   };
   const order = ["kp", "ka", "kr", "vp", "cr", "ch", "cs", "co", "rv"];
   S.push({
-    id: "canvas", part: 5, eyebrow: "18 — مخطط نموذج العمل", title: "النموذج كاملًا في صفحة واحدة", steps: 9,
+    id: "canvas", part: 5, eyebrow: "18 — مخطط نموذج العمل", title: "النموذج كاملًا في صفحة واحدة", steps: 3,
     html: `<div class="bmc">${Object.entries(bmc).map(([k, [ic, t, items]]) => `
       <div class="bmc-b b-${k}" data-k="${order.indexOf(k) + 1}"><div class="bmc-h">${I(ic)}<b>${t}</b></div><ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>`,
   });
@@ -656,7 +656,8 @@
   S.forEach((s) => { s.html = s.html.replace(unit, "\u2066$1\u2069"); });
   // Ranges ("0.861–0.949", "60–85") keep their left-to-right order, as the jury reads them.
   const range = /(?<![\d.,\u2066])(\d[\d.,]*–\d[\d.,]*)(?![\d.,])/g;
-  S.forEach((s) => { s.html = s.html.replace(range, "\u2066$1\u2069"); });
+  // Word joiners (U+2060) around the dash keep a range on one line.
+  S.forEach((s) => { s.html = s.html.replace(range, (m, r) => "\u2066" + r.replace("–", "\u2060–\u2060") + "\u2069"); });
 
   S.forEach((s, i) => { s.speaker = s.appendix ? "" : (i >= 11 && i <= 20 ? "H" : "A"); });
   window.SLIDES = S;

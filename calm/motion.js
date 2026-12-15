@@ -407,12 +407,17 @@
     tl.from(blocks, { opacity: 0, scale: 0.95, duration: 0.5, stagger: 0.04 }, "body");
     tl.to(blocks, { opacity: 0.16, duration: 0.4 }, ">");
     T.step();
-    blocks.forEach((b, i) => {
-      if (i) T.step();
-      tl.to(b, { opacity: 1, duration: 0.4 });
-      tl.fromTo(b, { scale: 0.97 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, "<");
-      tl.to(b.querySelector("ul"), { opacity: 1, duration: 0.4 }, "<0.1");
-      tl.from(b.querySelectorAll("li"), { x: 12, duration: 0.4, stagger: 0.06 }, "<");
+    // Three clicks: partners, activities, resources · value, relationships, channels, customers · costs, revenue.
+    [[0, 1, 2], [3, 4, 5, 6], [7, 8]].forEach((g, n) => {
+      if (n) T.step();
+      const t = tl.duration();
+      g.forEach((k, j) => {
+        const b = blocks[k], at = t + j * 0.35;
+        tl.to(b, { opacity: 1, duration: 0.4 }, at);
+        tl.fromTo(b, { scale: 0.97 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, at);
+        tl.to(b.querySelector("ul"), { opacity: 1, duration: 0.4 }, at + 0.1);
+        tl.from(b.querySelectorAll("li"), { x: 12, duration: 0.4, stagger: 0.06 }, at + 0.1);
+      });
     });
   };
 

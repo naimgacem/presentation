@@ -8,7 +8,7 @@
   if (!gs) return;
   // Animations that must keep their direction: a clock hand turns clockwise in every language,
   // and the Algeria map is geography, so its labels are not mirrored.
-  const KEEP = ".rs-hand, .dz-label";
+  const KEEP = ".rs-hand, .dz-label, .zm"; // .zm: zooms into screenshots, which are never mirrored
   const NEG = ["x", "xPercent", "rotation", "rotationZ", "rotationY", "skewX"];
 
   const neg = (v) => {

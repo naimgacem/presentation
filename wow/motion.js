@@ -111,13 +111,6 @@
     T.tl.from(T.qa(".ol-txt"), { y: 28, opacity: 0, duration: 0.65, stagger: 0.27, ease: "power3.out" }, "body+=0.2");
   };
 
-  // ── 3 · Problem: the calm story, plus red shock rings when each channel fails ──
-  M.problem = (el, T) => {
-    base.problem(el, T);
-    const end = T.tl.duration();
-    T.qa(".pb-ch").forEach((c, i) => shock(T, c, end - 0.75 + i * 0.15, "rgba(224,112,95,0.9)"));
-  };
-
   // ── 4 · Solution: the two reports collide; sparks and a shock wave mark the match ──
   M.solution = (el, T) => {
     const tl = T.tl, E = "power3.out";
@@ -143,9 +136,66 @@
     T.loop(() => gsap.to(el.querySelector(".so-match .ic"), { rotation: 360, duration: 8, repeat: -1, ease: "none" }));
   };
 
-  // ── 5 · How it works: the screen floats in 3D while the steps light up ──
+  // Zoom into a part of a screenshot. box: [x1, y1, x2, y2] in the picture's own pixels.
+  // Measured with offsets (not on-screen boxes), so the 3D slide change cannot distort it.
+  function zoomPlan(layer, img, box, cover) {
+    const nw = img.naturalWidth || 1, nh = img.naturalHeight || 1, w = img.offsetWidth, h = img.offsetHeight;
+    const k = cover ? Math.max(w / nw, h / nh) : w / nw;
+    const ox = img.offsetLeft + (cover ? (w - nw * k) / 2 : 0), oy = img.offsetTop, pad = 10;
+    const R = { x: ox + box[0] * k - pad, y: oy + box[1] * k - pad, w: (box[2] - box[0]) * k + 2 * pad, h: (box[3] - box[1]) * k + 2 * pad };
+    const V = { w: layer.offsetWidth, h: layer.offsetHeight };
+    const s = Math.max(1, Math.min(1.9, (0.86 * V.w) / R.w, (0.8 * V.h) / R.h));
+    // Centre the part; where the zoomed picture is larger than the frame, never pull its edge inside the frame,
+    // and where it is smaller, centre the picture itself.
+    const fit = (v, lo, size, c) => (s * size >= v ? Math.min(-s * lo, Math.max(v - s * (lo + size), v / 2 - s * c)) : (v - s * (2 * lo + size)) / 2);
+    const x = fit(V.w, img.offsetLeft, img.offsetWidth, R.x + R.w / 2), y = fit(V.h, img.offsetTop, img.offsetHeight, R.y + R.h / 2);
+    return { R, s, x, y };
+  }
+  function spot(T, layer, plan) {
+    const d = document.createElement("i"); d.className = "zm-spot";
+    Object.assign(d.style, { left: plan.R.x + "px", top: plan.R.y + "px", width: plan.R.w + "px", height: plan.R.h + "px" });
+    layer.appendChild(d);
+    T.cleanup(() => d.remove());
+    T.tl.set(d, { opacity: 0 }, 0);
+    return d;
+  }
+
+  // ── 5 · How it works: the screen floats in 3D; each step's screen appears, then the view
+  //     glides onto the part being described while a spotlight dims the rest ──
+  // Where each screen's spotlight goes, in the order the speech names them: the category picked; the 84 % score, then
+  // its reasons; the owner's answer; the evidence and the approval button.
+  const HOW_ZOOM = [[[14, 364, 244, 436]], [[862, 20, 946, 98], [176, 156, 560, 312]], [[20, 92, 496, 212]], [[36, 322, 560, 540]]];
   M.how = (el, T) => {
-    base.how(el, T);
+    const tl = T.tl, steps = T.qa(".hw-step"), imgs = T.qa(".hw-img"), layer = T.q(".hw-layer"), rail = T.q(".hw-rail i");
+    tl.from(T.q(".hw-screen"), { opacity: 0, y: 40, duration: 0.8 }, "body");
+    tl.set(steps, { opacity: 0.22 }, 0);
+    tl.set(imgs, { opacity: 0 }, 0);
+    tl.set(rail, { scaleY: 0 }, 0);
+    tl.set(layer, { transformOrigin: "0 0", scale: 1, x: 0, y: 0 }, 0);
+    tl.from(steps, { x: -20, duration: 0.6, stagger: 0.08 }, "body");
+    tl.from(T.q(".hw-note"), { opacity: 0, duration: 0.6, ease: "power2.out" }, "body+=0.4");
+    const plans = imgs.map((im, i) => HOW_ZOOM[i].map((box) => zoomPlan(layer, im, box)));
+    const spots = plans.map((ps) => ps.map((p) => spot(T, layer, p)));
+    T.step();
+    steps.forEach((st, i) => {
+      if (i) T.step();
+      const t = tl.duration();
+      if (i) { tl.to(layer, { scale: 1, x: 0, y: 0, duration: 0.5, ease: "power2.inOut" }, t); tl.to(spots[i - 1], { opacity: 0, duration: 0.3 }, t); }
+      const a = t + (i ? 0.35 : 0);
+      tl.to(st, { opacity: 1, duration: 0.5 }, a);
+      if (i) tl.to(steps[i - 1], { opacity: 0.55, duration: 0.5 }, a);
+      tl.fromTo(st.querySelector(".badge"), { scale: 0.6 }, { scale: 1, duration: 0.6, ease: "back.out(3)" }, a);
+      tl.to(rail, { scaleY: (i + 1) / 4, duration: 0.6 }, a);
+      tl.fromTo(imgs[i], { opacity: 0, scale: 0.94, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "power3.out" }, a + 0.1);
+      if (i) tl.to(imgs[i - 1], { opacity: 0, duration: 0.4 }, a + 0.1);
+      plans[i].forEach((p, j) => {
+        const z = a + 0.9 + j * 2.2;
+        if (j) tl.to(spots[i][j - 1], { opacity: 0, duration: 0.3 }, z);
+        tl.to(layer, { scale: p.s, x: p.x, y: p.y, duration: 1.1, ease: "power2.inOut" }, z);
+        tl.to(spots[i][j], { opacity: 1, duration: 0.5 }, z + 0.35);
+      });
+    });
+    tl.to(steps, { opacity: 1, duration: 0.5 }, ">0.3");
     T.tl.from(T.q(".hw-screen"), { rotationY: -25, z: -300, transformPerspective: 1600, duration: 1.1, ease: "power3.out" }, "body");
     T.loop(() => { const sc = el.querySelector(".hw-screen"); gsap.set(sc, { transformPerspective: 1800 }); gsap.fromTo(sc, { rotationY: 0 }, { rotationY: 3, duration: 5, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 2.4, immediateRender: false }); });
   };
@@ -159,7 +209,7 @@
     tl.set(T.qa(".ar-engine .label, .ar-free, .ar-status, .ar-flow"), { opacity: 0 }, 0);
     let flow = null;
     T.loop(() => {
-      flow = K.flow(el, { gold: GOLD, green: GREEN });
+      flow = K.flow(el, { gold: "#8fe3b6", green: GREEN });
       T.cleanup(() => flow.reset());
       flow.tl.play(0);
       gsap.to(el.querySelectorAll(".ar-w"), { strokeDashoffset: -30, duration: 1.1, repeat: -1, ease: "none" });
@@ -173,7 +223,6 @@
     const s2 = tl.duration();
     tl.to(T.q(".ar-engine .label"), { opacity: 1, duration: 0.4 }, s2);
     tl.to(T.qa(".ar-e"), { opacity: 1, rotationX: 0, transformPerspective: 1000, duration: 0.8, stagger: 0.13, ease: "back.out(1.4)" }, s2);
-    T.qa(".ar-e").forEach((c, i) => shine(T, c, s2 + 0.6 + i * 0.13, 0.8));
     tl.to(T.q(".ar-free"), { opacity: 1, duration: 0.5 }, s2 + 0.9);
   };
 
@@ -211,11 +260,14 @@
     T.loop(() => gsap.to(el.querySelector(".in-core-glow"), { opacity: 0.3, duration: 1.1, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1 }));
   };
 
-  // ── 8 · Reward: the calm version, plus gold sparks when the reward unlocks ──
+  // ── 8 · Reward: when the finder decides on evidence, the view glides onto "What Sabtou can check" ──
   M.reward = (el, T) => {
     base.reward(el, T);
-    const end = T.tl.duration();
-    burst(T, T.q(".rw-lock"), end - 0.5, 24, GOLD, 40, 40);
+    const layer = T.q(".rw-layer"), img = layer.querySelector("img"), t = T.tl.duration() - 0.4;
+    const p = zoomPlan(layer, img, [36, 322, 560, 470], true), d = spot(T, layer, p);
+    T.tl.set(layer, { transformOrigin: "0 0", scale: 1, x: 0, y: 0 }, 0);
+    T.tl.to(layer, { scale: p.s, x: p.x, y: p.y, duration: 1.1, ease: "power2.inOut" }, t);
+    T.tl.to(d, { opacity: 1, duration: 0.5 }, t + 0.35);
   };
 
   // ── 9 · Hotels: the parcel route, then a light sweep on the price ──
@@ -237,7 +289,6 @@
     const s1 = tl.duration();
     tl.to(T.qa(".pt-kpis > div"), { opacity: 1, y: 0, rotationX: 0, transformPerspective: 900, duration: 0.7, stagger: 0.12, ease: "back.out(1.5)" }, s1);
     T.qa(".pt-kpis b").forEach((b, i) => scramble(T, b.querySelector("[data-count]") || b, s1 + 0.1 + i * 0.12, 1.1));
-    T.qa(".pt-kpis > div").forEach((c, i) => shine(T, c, s1 + 1.1 + i * 0.12, 0.8));
   };
 
   // ── 11 · Results: bars shoot up, numbers roll like a scoreboard ──
@@ -253,7 +304,6 @@
     tl.to(T.qa(".rs-bar.them"), { scaleY: 1, duration: 1.1, stagger: 0.15, ease: "expo.out" }, s1 + 0.3);
     tl.to(T.qa(".rs-bar b"), { opacity: 1, duration: 0.2, stagger: 0.06 }, s1 + 0.3);
     T.qa(".rs-bar b").forEach((b) => scramble(T, b, s1 + 0.3, 1.0));
-    T.qa(".rs-bar.us").forEach((b, i) => burst(T, b, s1 + 0.9 + i * 0.15, 10, GREEN, 60, 0));
     T.step();
     const s2 = tl.duration();
     tl.to(T.q(".rs-hero"), { opacity: 1, rotationX: 0, transformPerspective: 1000, duration: 0.8, ease: "back.out(1.4)" }, s2);
@@ -308,7 +358,6 @@
     T.cleanup(() => { q2.style.position = ""; });
     const land = T.tl.duration() - 0.6;
     shock(T, q2, land, "rgba(143,227,182,0.9)");
-    burst(T, q2, land, 22);
   };
 
   // ── 14 · Strategy: a light travels the road between the five moves ──
@@ -320,7 +369,6 @@
     T.tl.set(c, { opacity: 0 }, 0);
     if (!T.reduced) T.tl.to(c, { opacity: 1, duration: 0.4 }, 2.2);
     T.loop(() => gsap.to(c, { duration: 6, repeat: -1, ease: "none", motionPath: { path, align: path, alignOrigin: [0.5, 0.5] } }));
-    T.qa(".st-pin").forEach((p, i) => shock(T, p, 0.55 + i * 0.36, "rgba(143,227,182,0.8)", null, null, 0.6));
   };
 
   // ── 15 · SWOT: each quadrant turns over like a card ──
@@ -335,7 +383,6 @@
       const t = tl.duration();
       tl.fromTo(q, { rotationY: -180, opacity: 1, transformPerspective: 1400 }, { rotationY: 0, duration: 1.0, ease: "back.out(1.1)", immediateRender: false }, t);
       tl.from(q.querySelectorAll("li"), { opacity: 0, x: 24, duration: 0.4, stagger: 0.08, immediateRender: false }, t + 0.45);
-      shine(T, q, t + 0.8, 0.9);
     });
     tl.to(T.q(".sw-resp"), { opacity: 1, y: 0, duration: 0.5 }, ">0.1");
   };
@@ -348,21 +395,12 @@
     T.cleanup(() => { total.style.position = ""; });
     const t = T.tl.duration();
     burst(T, total, t - 1.6, 18, GOLD, 520, 20);
-    shine(T, T.q(".rv-main"), t - 1.5, 1.0);
-    T.qa(".rv-pack").forEach((p, i) => shine(T, p, t - 0.4 + i * 0.1, 0.7));
-  };
-
-  // ── 18 · Costs: the bars fill, then a sweep crosses the financing card ──
-  M.costs = (el, T) => {
-    base.costs(el, T);
-    shine(T, T.q(".cs-fin"), T.tl.duration() - 0.2, 1.0);
-    T.qa(".cs-ph").forEach((p, i) => shine(T, p, 0.9 + i * 0.15, 0.8));
   };
 
   // ── 19 · Break-even: hotels light up; a sweep marks the answer ──
   M.breakeven = (el, T) => {
     base.breakeven(el, T);
-    shine(T, T.q(".be-unlocks"), T.tl.duration() - 0.4, 1.0);
+    shine(T, T.q(".be-hotels"), T.tl.duration() - 0.4, 1.1);
   };
 
   // ── 20 · Canvas: the nine blocks fly in from everywhere and lock into place ──
@@ -372,14 +410,17 @@
     blocks.forEach((b, i) => tl.from(b, { x: rnd(-700, 700), y: rnd(-400, 500), z: rnd(-600, 200), rotation: rnd(-35, 35), rotationY: rnd(-50, 50), opacity: 0, transformPerspective: 1600, duration: 1.2, ease: "power3.out" }, `body+=${i * 0.07}`));
     tl.to(blocks, { opacity: 0.18, duration: 0.4 }, ">");
     T.step();
-    blocks.forEach((b, i) => {
-      if (i) T.step();
-      const t = tl.duration();
-      tl.to(b, { opacity: 1, duration: 0.3 }, t);
-      tl.fromTo(b, { scale: 1.08 }, { scale: 1, duration: 0.6, ease: "back.out(2)", immediateRender: false }, t);
-      tl.to(b.querySelector("ul"), { opacity: 1, duration: 0.4 }, t + 0.1);
-      tl.from(b.querySelectorAll("li"), { x: 16, duration: 0.4, stagger: 0.06, immediateRender: false }, t + 0.1);
-      shine(T, b, t + 0.15, 0.7);
+    // Three clicks: partners, activities, resources · value, relationships, channels, customers · costs, revenue.
+    [[0, 1, 2], [3, 4, 5, 6], [7, 8]].forEach((g, n) => {
+      if (n) T.step();
+      const t0 = tl.duration();
+      g.forEach((k, j) => {
+        const b = blocks[k], t = t0 + j * 0.4;
+        tl.to(b, { opacity: 1, duration: 0.3 }, t);
+        tl.fromTo(b, { scale: 1.08 }, { scale: 1, duration: 0.6, ease: "back.out(2)", immediateRender: false }, t);
+        tl.to(b.querySelector("ul"), { opacity: 1, duration: 0.4 }, t + 0.1);
+        tl.from(b.querySelectorAll("li"), { x: 16, duration: 0.4, stagger: 0.06, immediateRender: false }, t + 0.1);
+      });
     });
   };
 
@@ -404,20 +445,17 @@
       tl.to(T.q(".rm-line i"), { scaleX: Math.min(1, (k * colW) / L), duration: 1.0, ease: "power2.inOut" }, t);
       tl.to(st[k], { opacity: 1, duration: 0.5 }, t + 0.6);
       tl.from(st[k].querySelectorAll("li"), { x: 14, opacity: 0, duration: 0.4, stagger: 0.08, immediateRender: false }, t + 0.6);
-      shock(T, st[k].querySelector(".rm-dot"), t + 0.9, GOLD);
     });
     T.step();
     const t = tl.duration();
     tl.to(T.q(".rm-line i"), { scaleX: 1, duration: 0.6 }, t);
     tl.to(T.qa(".rm-need .label, .rm-n"), { opacity: 1, y: 0, duration: 0.5, stagger: 0.15 }, t);
-    T.qa(".rm-n").forEach((n, i) => shine(T, n, t + 0.5 + i * 0.15, 0.8));
   };
 
   // ── 22 · Conclusion: cards turn over; the swarm writes the thanks, then the mark appears ──
   M.conclusion = (el, T) => {
     const tl = T.tl;
     tl.from(T.qa(".cc-c"), { opacity: 0, rotationY: -100, transformOrigin: "0% 50%", transformPerspective: 1400, duration: 1.0, stagger: 0.2, ease: "back.out(1.2)" }, "body");
-    T.qa(".cc-c").forEach((c, i) => shine(T, c, 1.3 + i * 0.2, 0.9));
     tl.set(T.q(".cc-end"), { opacity: 0 }, 0);
     T.step();
     const s1 = tl.duration();
@@ -435,6 +473,11 @@
 
   // ── Slide change: the camera flies through space; the field streaks past ──
   let lens = null;
+  const MOOD = {
+    cover: [0.95, 1], conclusion: [0.85, 1],
+    architecture: [0.3, 0.2], prototype: [0.35, 0.3], results: [0.35, 0.3], market: [0.3, 0.2], competition: [0.3, 0.2],
+    swot: [0.25, 0.15], organization: [0.25, 0.15], revenue: [0.25, 0.15], costs: [0.22, 0.12], breakeven: [0.22, 0.12], canvas: [0.2, 0.1],
+  };
   window.STAGE = {
     init(stage) {
       F.init(stage);
@@ -442,9 +485,20 @@
       gsap.set(lens, { xPercent: -110, opacity: 1 });
     },
     leave() { F.release(); },
+    // The network's presence follows the slide: full on the story slides, faint and nearly still on dense ones.
+    enter(to, s) { const m = MOOD[s.id] || (s.appendix ? [0.22, 0.12] : [0.65, 1]); F.mood(m[0], m[1]); },
+    projector(on) { F.dimmed(on); },
     transition(from, to, dir, o) {
       const tl = gsap.timeline({ onComplete: () => { from.classList.remove("current"); gsap.set([from, to], { clearProps: "opacity,transform,zIndex,willChange" }); F.warp(false); } });
       if (o.reduced) { tl.set(from, { opacity: 0 }); tl.call(o.begin, null, 0); return tl; }
+      // Into, out of and within the appendix (questions): a short cross-fade, no flight.
+      if (from.classList.contains("appendix") || to.classList.contains("appendix")) {
+        gsap.set(to, { zIndex: 2 });
+        tl.fromTo(to, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power1.out" }, 0);
+        tl.to(from, { opacity: 0, duration: 0.2, ease: "power1.in" }, 0);
+        tl.call(o.begin, null, 0);
+        return tl;
+      }
       F.warp(true);
       gsap.set([from, to], { willChange: "transform, opacity", force3D: true });
       gsap.set(to, { zIndex: 2 });

@@ -41,46 +41,61 @@ body.reduced .stage::before { animation: none; }
   background: linear-gradient(135deg, #1f6a49, #13402d); color: #eafff3; border: 1px solid rgba(166, 240, 200, 0.4); box-shadow: 0 0 40px -6px rgba(127, 211, 168, 0.45);
 }
 .v-wow .rs-bar.us, .v-wow .ca-bar.hi { background: linear-gradient(180deg, #a6f0c8, #2f9a68); box-shadow: 0 0 24px rgba(127, 211, 168, 0.4); }
-.v-wow .cs-track i, .v-wow .rm-line i { background: linear-gradient(90deg, #4fbf8a, #e2b450); box-shadow: 0 0 18px rgba(127, 211, 168, 0.45); }
+.v-wow .cs-track i { background: linear-gradient(90deg, #4fbf8a, #e2b450); box-shadow: 0 0 18px rgba(127, 211, 168, 0.45); }
+.v-wow .rm-line i { background: linear-gradient(90deg, #2f9a68, #a6f0c8); box-shadow: 0 0 18px rgba(127, 211, 168, 0.45); }
+html[dir="rtl"] .v-wow .rm-line i { background: linear-gradient(270deg, #2f9a68, #a6f0c8); }
+.v-wow .rm-runner { background: #8fe3b6; color: #062014; box-shadow: 0 0 24px rgba(143, 227, 182, 0.55); }
 .v-wow .dz-land { fill: rgba(143, 227, 182, 0.07); stroke: #8fe3b6; }
 .v-wow .dz-label { fill: #fff; stroke: #04110b; }
-.v-wow .dz-dot { fill: #e2b450; stroke: #fff6dc; }
+.v-wow .dz-dot { fill: #8fe3b6; stroke: #f4fbf7; }
 .v-wow .logo-svg .lg-box { fill: #f3fff8; }
 .v-wow .cv-halo { border-color: rgba(143, 227, 182, 0.3); box-shadow: 0 0 120px rgba(127, 211, 168, 0.22), inset 0 0 120px rgba(127, 211, 168, 0.1); }
-.v-wow .ar-packet { background: #e2b450; box-shadow: 0 0 0 8px rgba(226, 180, 80, 0.18), 0 0 34px 8px rgba(226, 180, 80, 0.55); }
+.v-wow .ar-packet { background: #8fe3b6; color: #062014; box-shadow: 0 0 0 8px rgba(143, 227, 182, 0.18), 0 0 34px 8px rgba(143, 227, 182, 0.5); }
 .v-wow .ar-w { stroke: rgba(143, 227, 182, 0.45); stroke-dasharray: 6 9; }
-.v-wow .ar-glow { stroke: #ffd77a; stroke-width: 6; }
+.v-wow .ar-glow { stroke: #c8ffe1; stroke-width: 6; }
 .v-wow .in-ray { stroke: rgba(143, 227, 182, 0.55); }
-.v-wow .in-core { fill: #e2b450; }
+.v-wow .in-core { fill: #f4fbf7; }
 .v-wow .in-word { background: rgba(10, 30, 22, 0.88); border: 1px solid rgba(143, 227, 182, 0.3); }
 .v-wow .pb-post.p1 { background: #1f4536; }
 .v-wow .cp-quad { background: rgba(255, 255, 255, 0.03); }
-.v-wow .cp-quad.q2 { background: rgba(226, 180, 80, 0.08); }
+.v-wow .cp-quad.q2 { background: rgba(143, 227, 182, 0.08); }
 .v-wow .cp-dot { background: rgba(10, 30, 22, 0.9); }
 .v-wow .bmc-b { background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)); border: 1px solid rgba(160, 235, 195, 0.18); }
 .v-wow .ht-stop .chip-ic { background: #0d2a1e; }
 .v-wow .rv-pack.mid { border-color: #8fe3b6; box-shadow: 0 0 30px -6px rgba(143, 227, 182, 0.5); }
 .v-wow .cs-ph.on { outline-color: #8fe3b6; box-shadow: 0 0 40px -10px rgba(143, 227, 182, 0.6); }
-.v-wow .ar-status span.on { background: rgba(226, 180, 80, 0.16); }
+.v-wow .ar-status span.on { background: rgba(143, 227, 182, 0.16); }
 
 /* Effects added by wow/motion.js (transform and opacity only) */
-.spark { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #ffe7a6; box-shadow: 0 0 12px 3px rgba(226, 180, 80, 0.8); pointer-events: none; z-index: 5; }
-.shock { position: absolute; left: 50%; top: 50%; width: 160px; height: 160px; margin: -80px; border-radius: 50%; border: 3px solid rgba(226, 180, 80, 0.9); pointer-events: none; z-index: 5; }
-.comet { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 16px 5px rgba(226, 180, 80, 0.8); pointer-events: none; z-index: 5; }
+.spark { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #effff6; box-shadow: 0 0 12px 3px rgba(143, 227, 182, 0.8); pointer-events: none; z-index: 5; }
+.shock { position: absolute; left: 50%; top: 50%; width: 160px; height: 160px; margin: -80px; border-radius: 50%; border: 3px solid rgba(143, 227, 182, 0.9); pointer-events: none; z-index: 5; }
+.comet { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #f2fff8; box-shadow: 0 0 16px 5px rgba(143, 227, 182, 0.8); pointer-events: none; z-index: 5; }
 .shine-host { overflow: hidden; }
 .shine-host:not(.card) { position: relative; }
 .v-wow .ht-stop, .v-wow .st-pin { position: relative; }
 .shine { position: absolute; top: -20%; bottom: -20%; left: 0; width: 34%; pointer-events: none; z-index: 4; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.14) 45%, rgba(255, 255, 255, 0.26) 50%, rgba(255, 255, 255, 0.14) 55%, transparent); opacity: 0; }
 .lens { position: absolute; inset: 0; z-index: 20; pointer-events: none; background: linear-gradient(100deg, transparent 30%, rgba(160, 255, 210, 0.08) 46%, rgba(255, 255, 255, 0.18) 50%, rgba(160, 255, 210, 0.08) 54%, transparent 70%); opacity: 0; }
-.beam { position: absolute; width: 4px; height: 240px; margin-left: -2px; border-radius: 2px; background: linear-gradient(180deg, transparent, rgba(255, 220, 140, 0.9)); transform-origin: bottom; pointer-events: none; }
-.rm-runner::before { content: ""; position: absolute; right: 50%; top: 50%; height: 6px; margin-top: -3px; width: var(--trail, 0px); border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(255, 215, 122, 0.9)); }
+.beam { position: absolute; width: 4px; height: 240px; margin-left: -2px; border-radius: 2px; background: linear-gradient(180deg, transparent, rgba(190, 255, 220, 0.9)); transform-origin: bottom; pointer-events: none; }
+.rm-runner::before { content: ""; position: absolute; right: 50%; top: 50%; height: 6px; margin-top: -3px; width: var(--trail, 0px); border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(166, 240, 200, 0.9)); }
 .orbit { position: absolute; left: 50%; top: 44%; width: 600px; height: 600px; margin: -300px 0 0 -300px; border-radius: 50%; pointer-events: none; }
-.orbit i { position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #e2b450; box-shadow: 0 0 16px 4px rgba(226, 180, 80, 0.7); }
+.orbit i { position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #f2fff8; box-shadow: 0 0 16px 4px rgba(143, 227, 182, 0.7); }
 .orbit.o2 { width: 520px; height: 520px; margin: -260px 0 0 -260px; }
 .orbit.o2 i { background: #8fe3b6; box-shadow: 0 0 16px 4px rgba(143, 227, 182, 0.7); width: 9px; height: 9px; }
-.mk-arc { fill: none; stroke: #ffd77a; stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; }
-.mk-traveller { fill: #fff3c4; }
+.mk-arc { fill: none; stroke: #a6f0c8; stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; }
+.mk-traveller { fill: #f2fff8; }
 
 /* PDF backup */
 html.print .v-wow .slide, html.print body.v-wow .slide { background: radial-gradient(1400px 900px at 70% 20%, #0f3426 0%, #071a12 45%, #030a07 100%) !important; }
 html.print .v-wow .stage { background: none; }
+
+/* Projector mode (key K): projectors wash out dark themes. Brighter secondary text, firmer borders, a quieter background. */
+body.projector.v-wow .slide { --muted: #cfe3d8; --line: rgba(170, 240, 205, 0.32); --card: rgba(255, 255, 255, 0.08); }
+body.projector.v-wow .card, body.projector.v-wow .bmc-b {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05)); border-color: rgba(170, 240, 205, 0.36);
+}
+body.projector.v-wow .band { background: rgba(143, 227, 182, 0.13); border-color: rgba(143, 227, 182, 0.34); }
+body.projector.v-wow .stage::before { opacity: 0.45; }
+body.projector.v-wow .foot { color: #cfe3d8; }
+
+/* Zoom and spotlight on the app screenshots (wow/motion.js): the layer zooms, the spot dims everything else. */
+.zm-spot { position: absolute; border-radius: 12px; border: 2px solid #8fe3b6; box-shadow: 0 0 0 3000px rgba(4, 14, 10, 0.55), 0 0 26px 2px rgba(143, 227, 182, 0.6); pointer-events: none; opacity: 0; z-index: 2; }

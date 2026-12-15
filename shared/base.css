@@ -48,7 +48,7 @@ body.blackout .viewport { opacity: 0; }
 .lead { font-size: 34px; line-height: 1.42; }
 .muted { color: var(--muted); }
 .small { font-size: 22px; line-height: 1.4; }
-.tiny { font-size: 18px; line-height: 1.35; color: var(--muted); }
+.tiny { font-size: 20px; line-height: 1.35; color: var(--muted); }
 .strong { font-weight: 600; }
 .accent { color: var(--accent); }
 .gold { color: var(--gold); }
@@ -84,7 +84,7 @@ p { margin: 0 0 18px; }
 .shot.browser { padding-top: 36px; background: #eef0ec; }
 .shot.browser::before { content: ""; position: absolute; top: 13px; left: 16px; width: 11px; height: 11px; border-radius: 50%; background: #e0605a; box-shadow: 19px 0 0 #e8b54a, 38px 0 0 #5cb871; }
 .shot.browser::after { content: ""; position: absolute; top: 9px; left: 90px; right: 30px; height: 19px; border-radius: 10px; background: #fff; }
-.caption { font-size: 19px; color: var(--muted); margin-top: 12px; line-height: 1.35; }
+.caption { font-size: 20px; color: var(--muted); margin-top: 12px; line-height: 1.35; }
 
 /* Tables */
 table.tbl { border-collapse: collapse; width: 100%; font-size: 25px; }
@@ -120,3 +120,7 @@ html.print .slide { position: relative; visibility: visible; page-break-after: a
 html.print .no-print { display: none !important; }
 @page { size: 1920px 1080px; margin: 0; }
 html.print, html.print * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Projector mode (key K), for the light theme and dark slides; the wow theme refines it in its own file. */
+body.projector .slide.light { --muted: #3c4a42; --line: #c6cdc3; }
+body.projector .slide.dark { --muted: #cfe3d8; --line: rgba(255, 255, 255, 0.3); }

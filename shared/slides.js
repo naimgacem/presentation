@@ -132,9 +132,9 @@
         ${how.map(([ic, t, d], i) => `<div class="hw-step" data-k="${i + 1}"><span class="badge">${i + 1}</span><div><h3>${I(ic)} ${t}</h3><p>${d}</p></div></div>`).join("")}
         <div class="tiny hw-note">It works the same way when the finder reports first.</div>
       </div>
-      <div class="hw-screen shot browser">
+      <div class="hw-screen shot browser"><div class="hw-view"><div class="hw-layer zm">
         ${how.map(([, , , f], i) => `<img class="hw-img" data-k="${i + 1}" src="${A("shot-" + f + ".png")}" alt="">`).join("")}
-      </div>
+      </div></div></div>
     </div>`,
   });
 
@@ -215,7 +215,7 @@
     id: "reward", part: 2, eyebrow: "06 — The finder's reward", title: "A reward thanks the finder, and no one can outbid the owner", steps: 2,
     html: `
     <div class="rw-wrap">
-      <div class="rw-left"><div class="shot rw-shot"><img src="${A("shot-reward-claims.png")}" alt=""></div><div class="caption">One phone, two claims: the evidence decides, not the money</div></div>
+      <div class="rw-left"><div class="shot rw-shot"><div class="rw-layer zm"><img src="${A("shot-reward-claims.png")}" alt=""></div></div><div class="caption">One phone, two claims: the evidence decides, not the money</div></div>
       <div class="rw-right">
         <div class="card rw-risk"><span class="label lost">The risk</span>
           <p>If each owner chose the amount, two claims would become an auction:</p>
@@ -513,7 +513,7 @@
   };
   const order = ["kp", "ka", "kr", "vp", "cr", "ch", "cs", "co", "rv"];
   S.push({
-    id: "canvas", part: 5, eyebrow: "18 — Business Model Canvas", title: "The whole model on one page", steps: 9,
+    id: "canvas", part: 5, eyebrow: "18 — Business Model Canvas", title: "The whole model on one page", steps: 3,
     html: `<div class="bmc">${Object.entries(bmc).map(([k, [ic, t, items]]) => `
       <div class="bmc-b b-${k}" data-k="${order.indexOf(k) + 1}"><div class="bmc-h">${I(ic)}<b>${t}</b></div><ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>`,
   });
