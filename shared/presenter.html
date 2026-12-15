@@ -51,11 +51,11 @@
   <div><div class="bar"><i id="bar"></i><em id="mark"></em></div></div>
   <span class="pace" id="pace">on time</span>
 </header>
-<main><h2 id="title"></h2><div id="lines"></div></main>
+<main><h2 id="title" dir="auto"></h2><div id="lines"></div></main>
 <aside>
   <span class="label">Next slide</span>
   <div class="preview"><iframe id="next" title="next slide"></iframe></div>
-  <div class="nexttitle" id="nexttitle"></div>
+  <div class="nexttitle" id="nexttitle" dir="auto"></div>
   <div class="handover" id="handover"></div>
   <span class="label" style="margin-top:auto">Keys</span>
   <div style="font-size:14px;color:var(--muted);line-height:1.6">→ / Space: next · ←: back · T: restart the timer<br>The deck window takes the same keys (and B for black, M for reduced motion).</div>
@@ -66,10 +66,9 @@
 </footer>
 <script src="icons.js"></script>
 <script src="map.js"></script>
-<script src="slides.js"></script>
-<script src="speech.js"></script>
+<script src="lang.js" data-content-only></script>
 <script>
-  const WPM = 130, deck = window.opener;
+  const WPM = window.LANG === "ar" ? 110 : 130, deck = window.opener;
   const NAMES = { Abdelmounaim: "A", Hocine: "H" };
   // Expected time at the start of each slide, from the speech length.
   const startAt = []; let acc = 0;
@@ -88,7 +87,7 @@
     document.getElementById("where").textContent = `Slide ${s.cur + 1} of ${s.main}${s.cur >= s.main ? " · appendix" : ""} · step ${s.step} of ${s.steps}`;
     document.getElementById("steps").innerHTML = Array.from({ length: s.steps + 1 }, (_, k) => `<i class="${k <= s.step ? "on" : ""}"></i>`).join("");
     document.getElementById("title").textContent = s.title.replace(/<[^>]+>/g, "");
-    document.getElementById("lines").innerHTML = sp.lines.map((l, k) => `<p class="line ${k < s.step ? "past" : k === s.step ? "now" : ""}">${k ? '<span class="cue">CLICK</span>' : ""}${l}</p>`).join("");
+    document.getElementById("lines").innerHTML = sp.lines.map((l, k) => `<p dir="auto" class="line ${k < s.step ? "past" : k === s.step ? "now" : ""}">${k ? '<span class="cue">CLICK</span>' : ""}${l}</p>`).join("");
     const now = document.querySelector(".line.now"); if (now) now.scrollIntoView({ block: "center", behavior: "smooth" });
     const n = s.cur + 1, url = n < s.total ? `${s.deckUrl}?mode=static#/${n + 1}` : "";
     if (url && url.split("#")[0] !== previewUrl.split("#")[0]) document.getElementById("next").src = url;

@@ -1,0 +1,95 @@
+/* Sabtou defense: right-to-left layout. Loaded by lang.js only in Arabic; every rule is scoped to dir="rtl".
+ * Mirrors the physical positions of base.css, slides.css and wow/theme.css.
+ * The Algeria map, the screenshots and number charts keep their left-to-right reading.
+ */
+
+/* ── Type: Arabic letters join, so no letter spacing anywhere ─────────────── */
+html[dir="rtl"] .stage, html[dir="rtl"] .stage * { letter-spacing: 0 !important; }
+html[dir="rtl"] .cv-title { line-height: 1.25; }
+
+/* ── Slide frame ─────────────────────────────────────────────────────────── */
+html[dir="rtl"] .eyebrow i + i, html[dir="rtl"] .cv-meta i + i { margin-right: 0; margin-left: 8px; }
+html[dir="rtl"] .tracker { right: auto; left: 104px; }
+html[dir="rtl"] .foot b { margin-right: 0; margin-left: 18px; }
+html[dir="rtl"] .foot em { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .backlink { right: auto; left: 104px; }
+html[dir="rtl"] .tbl th { text-align: right; }
+html[dir="rtl"] .tbl td.n, html[dir="rtl"] .tbl th.n { text-align: left; }
+html[dir="rtl"] ul.small { padding-left: 0; padding-right: 24px; }
+
+/* ── 1 · Cover ───────────────────────────────────────────────────────────── */
+html[dir="rtl"] .cv-uni { left: auto; right: 104px; }
+html[dir="rtl"] .cv-left { left: auto; right: 104px; }
+html[dir="rtl"] .cv-right { right: auto; left: 110px; }
+
+/* ── 2 · Outline ─────────────────────────────────────────────────────────── */
+html[dir="rtl"] .ol-rail { left: calc((100% - 200px) / 6 - 38px); right: 38px; }
+html[dir="rtl"] .ol-rail i { transform-origin: 100% 50%; }
+
+/* ── 3 · Problem ─────────────────────────────────────────────────────────── */
+html[dir="rtl"] .pb-line { left: auto; right: 185px; }
+html[dir="rtl"] .pb-feed { right: auto; left: -6px; }
+html[dir="rtl"] .pb-m[data-k="2"] .pb-txt { padding-right: 0; padding-left: 260px; }
+html[dir="rtl"] .pb-x { right: auto; left: 16px; }
+
+/* ── 4 · Solution ────────────────────────────────────────────────────────── */
+html[dir="rtl"] .so-photo { right: auto; left: 26px; }
+
+/* ── 5 · How it works ────────────────────────────────────────────────────── */
+html[dir="rtl"] .hw-rail { left: auto; right: 25px; }
+html[dir="rtl"] .hw-note { padding-left: 0; padding-right: 78px; }
+html[dir="rtl"] .hw-step { padding: 14px 0 14px 20px; }
+
+html[dir="rtl"] .ar-ai b { font-size: 23px; white-space: nowrap; }
+
+/* ── 7 · Innovation: the words sit on the right, the result on the left ───── */
+html[dir="rtl"] .in-word { right: auto; left: calc(100% - 450px); }
+html[dir="rtl"] .in-result { left: auto; right: 1200px; }
+
+/* ── 8 · Reward ──────────────────────────────────────────────────────────── */
+html[dir="rtl"] .rw-risk p { padding-right: 0; padding-left: 250px; }
+html[dir="rtl"] .rw-bid b { text-align: left; }
+html[dir="rtl"] .rw-stamp { right: auto; left: 36px; }
+html[dir="rtl"] .rw-lock .rw-l1 { left: auto; right: 22px; }
+
+/* ── 9 · Hotels: the parcel starts on the right ──────────────────────────── */
+html[dir="rtl"] .ht-parcel { left: auto; right: 110px; margin-left: 0; margin-right: -24px; }
+
+/* ── 11 · Results ────────────────────────────────────────────────────────── */
+html[dir="rtl"] .rs-legend i { margin-right: 0; margin-left: 8px; }
+
+/* ── 12 · Market: the map is geography, never mirrored ───────────────────── */
+html[dir="rtl"] .dz-map { direction: ltr; }
+
+/* ── 13 · Competition ────────────────────────────────────────────────────── */
+html[dir="rtl"] .cp-axis-y { left: auto; right: -48px; direction: ltr; } /* the vertical axis keeps top = "the system matches" */
+
+/* ── 15 · SWOT, 20 · Canvas, 21 · Roadmap: lists ─────────────────────────── */
+html[dir="rtl"] .sw-head .label { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .sw-q ul, html[dir="rtl"] .bmc-b ul, html[dir="rtl"] .rm-st ul { padding-left: 0; padding-right: 22px; }
+html[dir="rtl"] .sw-q ul { padding-right: 26px; }
+
+/* ── 17 · Revenue ────────────────────────────────────────────────────────── */
+html[dir="rtl"] .rv-free .label { margin-right: 0; margin-left: 10px; }
+html[dir="rtl"] .rv-r.sub { padding-left: 0; padding-right: 26px; }
+
+/* ── 18 · Costs: the bars grow from the right ────────────────────────────── */
+html[dir="rtl"] .cs-track i { left: auto; right: 0; transform-origin: right; }
+html[dir="rtl"] .cs-track b { left: auto; right: calc(var(--f) * 100% + 14px); }
+
+/* ── 21 · Roadmap: the rocket starts on the right ────────────────────────── */
+html[dir="rtl"] .rm-line i { transform-origin: right; background: linear-gradient(270deg, var(--accent), var(--gold)); }
+html[dir="rtl"] .rm-runner { left: auto; right: 30px; margin-left: 0; margin-right: -27px; }
+html[dir="rtl"] .rm-runner .ic { transform: scaleX(-1); }
+html[dir="rtl"] .rm-dot { left: auto; right: 30px; }
+
+/* ── Appendix ────────────────────────────────────────────────────────────── */
+html[dir="rtl"] .ca-chart { direction: ltr; }
+html[dir="rtl"] .ca-leg { direction: rtl; left: auto; right: 0; }
+html[dir="rtl"] .ca-leg i { margin-right: 0; margin-left: 8px; }
+html[dir="rtl"] .fl-arrow .ic { transform: scaleX(-1); }
+
+/* ── Wow theme ───────────────────────────────────────────────────────────── */
+html[dir="rtl"] .v-wow .title-line { left: auto; right: 0; transform-origin: right; }
+html[dir="rtl"] .shine { left: auto; right: 0; }
+html[dir="rtl"] .rm-runner::before { right: auto; left: 50%; transform: scaleX(-1); transform-origin: 50% 50%; }

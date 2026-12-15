@@ -21,13 +21,15 @@
     T.tl.fromTo(o, { v: 0 }, { v: 1, duration: dur, ease: "none", immediateRender: true }, at);
     T.cleanup(() => { el.textContent = final; });
   }
+  // A point given in px from the host's left edge; in Arabic the layout is mirrored, so measure from the right.
+  const mirrorX = (host, x) => (window.LANG === "ar" ? host.offsetWidth - x : x);
   // Sparks flying out of a point of `host` (its centre unless x, y are given, in px).
   function burst(T, host, at, n = 22, color, x, y) {
     if (!host) return;
     const sparks = Array.from({ length: n }, () => {
       const s = document.createElement("i"); s.className = "spark";
       if (color) s.style.background = color;
-      if (x != null) { s.style.left = x + "px"; s.style.top = y + "px"; }
+      if (x != null) { s.style.left = mirrorX(host, x) + "px"; s.style.top = y + "px"; }
       host.appendChild(s); return s;
     });
     T.cleanup(() => sparks.forEach((s) => s.remove()));
@@ -39,7 +41,7 @@
     if (!host) return;
     const r = document.createElement("i"); r.className = "shock";
     if (color) r.style.borderColor = color;
-    if (x != null) { r.style.left = x + "px"; r.style.top = y + "px"; }
+    if (x != null) { r.style.left = mirrorX(host, x) + "px"; r.style.top = y + "px"; }
     host.appendChild(r);
     T.cleanup(() => r.remove());
     T.tl.set(r, { opacity: 0 }, 0);
@@ -419,7 +421,7 @@
     tl.set(T.q(".cc-end"), { opacity: 0 }, 0);
     T.step();
     const s1 = tl.duration();
-    tl.call(() => { const b = stageBox(T.q(".cc-thanks")); F.gather("Thank you", b.x + b.w / 2, b.y + b.h / 2, 64); }, null, s1 + 0.01);
+    tl.call(() => { const b = stageBox(T.q(".cc-thanks")); F.gather(window.LANG === "ar" ? "شكرًا" : "Thank you", b.x + b.w / 2, b.y + b.h / 2, 64); }, null, s1 + 0.01);
     tl.to(T.q(".cc-end"), { opacity: 1, duration: 0.2 }, s1 + 1.6);
     tl.call(() => F.release(), null, s1 + 1.8);
     tl.from(T.q(".cc-logo .lg-box"), { scale: 0, rotation: -180, transformOrigin: "50% 50%", duration: 0.8, ease: "back.out(1.4)" }, s1 + 1.6);

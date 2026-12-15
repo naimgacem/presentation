@@ -22,6 +22,8 @@ window.KIT = (function () {
       return sp.words;
     },
     chars(T, el) {
+      // Arabic letters join: splitting them apart would break the word, so animate whole words instead.
+      if (window.LANG === "ar") return this.words(T, el);
       if (!el || !window.SplitText) return [];
       const sp = new SplitText(el, { type: "chars", charsClass: "c" });
       T.cleanup(() => sp.revert());

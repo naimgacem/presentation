@@ -22,6 +22,11 @@
   const MOTION = window.MOTION || {}, STAGE = window.STAGE || {};
   const MAIN = SLIDES.filter((s) => !s.appendix).length;
   const PARTS = ["Problem and solution", "System design", "Prototype and results", "Market and SWOT", "Business model", "Roadmap"];
+  // Interface text: English unless lang.js loaded the Arabic deck (window.LANG = "ar").
+  const AR = window.LANG === "ar";
+  const TXT = AR
+    ? { foot: "مناقشة مذكرة ماستر · تخصص الذكاء الاصطناعي · 2025/2026", appendix: "الملحق · تفاصيل داعمة", back: "↩ العودة إلى الملحق", reduced: "حركة مخففة", full: "حركة كاملة", timer: "أُعيد تشغيل المؤقت" }
+    : { foot: "Master's thesis defense · Specialty IA · 2025/2026", appendix: "Appendix · supporting details", back: "↩ Back to the appendix", reduced: "Reduced motion", full: "Full motion", timer: "Timer restarted" };
 
   const root = document.getElementById("deck");
   const viewport = document.createElement("div");
@@ -45,8 +50,8 @@
       chrome += `<div class="tracker">${PARTS.map((p, k) => `<b class="${k + 1 < s.part ? "done" : k + 1 === s.part ? "on" : ""}"></b>`).join("")}</div>`;
     }
     if (s.title) chrome += `<h1 class="title">${s.title}</h1>`;
-    const foot = s.nofoot ? "" : `<footer class="foot"><img class="mark" src="../shared/assets/${s.dark ? "logo-inverted" : "logo"}.png" alt=""><b>sabtou</b><span>${s.appendix ? "Appendix · supporting details" : "Master's thesis defense · Specialty IA · 2025/2026"}</span><em>${i + 1}</em></footer>`;
-    const back = s.appendix && s.id !== "appendix" ? `<a class="backlink" data-goto="appendix">↩ Back to the appendix</a>` : "";
+    const foot = s.nofoot ? "" : `<footer class="foot"><img class="mark" src="../shared/assets/${s.dark ? "logo-inverted" : "logo"}.png" alt=""><b>sabtou</b><span>${s.appendix ? TXT.appendix : TXT.foot}</span><em>${i + 1}</em></footer>`;
+    const back = s.appendix && s.id !== "appendix" ? `<a class="backlink" data-goto="appendix">${TXT.back}</a>` : "";
     el.innerHTML = chrome + `<div class="body">${s.html}</div>` + back + foot;
     stage.appendChild(el);
     return el;
@@ -205,6 +210,7 @@
   }
   function openPresenter() {
     const url = new URL("../shared/presenter.html", location.href);
+    if (AR) url.searchParams.set("lang", "ar");
     presenter = window.open(url.href, "sabtou-presenter", "width=1280,height=800");
     setTimeout(publish, 600);
   }
@@ -263,12 +269,21 @@
     else if (k === "p" || k === "P") openPresenter();
     else if (k === "b" || k === "B" || k === ".") document.body.classList.toggle("blackout");
     else if (k === "f" || k === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
-    else if (k === "m" || k === "M") { reduced = !reduced; document.body.classList.toggle("reduced", reduced); toast(reduced ? "Reduced motion" : "Full motion"); }
-    else if (k === "t" || k === "T") { timer.start = Date.now(); toast("Timer restarted"); publish(); }
+    else if (k === "m" || k === "M") { reduced = !reduced; document.body.classList.toggle("reduced", reduced); toast(reduced ? TXT.reduced : TXT.full); }
+    else if (k === "t" || k === "T") { timer.start = Date.now(); toast(TXT.timer); publish(); }
     else if (k === "a" || k === "A") go(MAIN, 0);
+    else if (k === "l" || k === "L") switchLanguage();
   });
   viewport.addEventListener("click", (e) => { if (!e.target.closest("[data-goto], .overview")) next(); });
   viewport.addEventListener("contextmenu", (e) => { e.preventDefault(); prev(); });
+
+  // L: reload the same slide and step in the other language (English ⇄ Arabic).
+  function switchLanguage() {
+    const u = new URL(location.href);
+    if (AR) u.searchParams.delete("lang"); else u.searchParams.set("lang", "ar");
+    u.hash = "#/" + (cur + 1) + (step ? "/" + step : "");
+    location.replace(u.href);
+  }
 
   function toast(t) {
     const d = document.createElement("div");
