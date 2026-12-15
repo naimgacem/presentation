@@ -70,7 +70,7 @@
 <script src="speech.js"></script>
 <script>
   const WPM = 130, deck = window.opener;
-  const NAMES = { Abdelmounaim: "A", Houcine: "H" };
+  const NAMES = { Abdelmounaim: "A", Hocine: "H" };
   // Expected time at the start of each slide, from the speech length.
   const startAt = []; let acc = 0;
   SLIDES.forEach((s, i) => { startAt[i] = acc; const sp = SPEECH[s.id]; if (!s.appendix && sp) acc += sp.lines.join(" ").split(/\s+/).length / WPM * 60; });

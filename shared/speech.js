@@ -5,7 +5,7 @@
  */
 window.SPEECH = {
   cover: { speaker: "Abdelmounaim", lines: [
-    "Good morning, Mister President, and honourable members of the jury. I am Abdelmounaim Gacem, and with Houcine Aitrahmane we present our master's thesis, supervised by Mister Djouabri Abderazzak. Our project is Sabtou: a platform that helps people in Algeria get back what they lost, and return what they found.",
+    "Good morning, Mister President, and honourable members of the jury. I am Abdelmounaim Gacem, and with Hocine Aitrahmane we present our master's thesis, supervised by Mister Djouabri Abderazzak. Our project is Sabtou: a platform that helps people in Algeria get back what they lost, and return what they found.",
   ] },
   outline: { speaker: "Abdelmounaim", lines: [
     "We will go in six parts: the problem and our solution, the system, the prototype and its results, the market, the business model, and our roadmap.",
@@ -58,50 +58,50 @@ window.SPEECH = {
   results: { speaker: "Abdelmounaim", lines: [
     "And we measured it.",
     "Twelve objects, each described in Arabic, French and English: our multilingual model found the right object first in all seventy-two searches. An English-only model found twenty-three.",
-    "On a test hotel register of thirty items, the right item came first for twenty-two of twenty-four guest requests, with no false alert. A report is processed in about six-tenths of a second, the server answers in under forty milliseconds, and the whole platform needs one point two gigabytes, with no graphics card. Houcine will now present the market.",
+    "On a test hotel register of thirty items, the right item came first for twenty-two of twenty-four guest requests, with no false alert. A report is processed in about six-tenths of a second, the server answers in under forty milliseconds, and the whole platform needs one point two gigabytes, with no graphics card. Hocine will now present the market.",
   ] },
-  market: { speaker: "Houcine", lines: [
+  market: { speaker: "Hocine", lines: [
     "Thank you. Algeria has thirty-six point two million internet users.",
     "Almost all subscriptions are mobile, so a website with nothing to install is the right choice. And about three in four Algerians live in cities, where people are close together, which means more matches.",
     "People also mix Arabic, French and English, often in one sentence. Our single multilingual pool fits that exactly.",
     "The platform is open everywhere. We concentrate our promotion in three areas: Bouira, Algiers, and Adrar, with hotels as our first business customers.",
   ] },
-  competition: { speaker: "Houcine", lines: [
+  competition: { speaker: "Hocine", lines: [
     "What do people use today? Facebook groups and classified ads, where people still search by hand. Lost-property desks, one by one. Trackers, which must be bought before the loss. And most often, nothing.",
     "One place on this map is empty: a system that searches for you, for any object, with no preparation. That place is Sabtou.",
   ] },
-  strategy: { speaker: "Houcine", lines: [
+  strategy: { speaker: "Hocine", lines: [
     "Nobody looks for a lost-and-found service until they lose something, so our strategy is to be there at that moment. First, we approach hotels directly, one by one. We grow public reports. We start in our three areas. We are visible when people search after a loss. And every returned object becomes our best advertisement.",
     "So we launch with two channels: the public platform, open everywhere, and Sabtou Hotels. Universities and transport operators come later, after the pilot.",
   ] },
-  swot: { speaker: "Houcine", lines: [
+  swot: { speaker: "Hocine", lines: [
     "Our SWOT.",
     "Strengths: matching in three languages and by photo, measured results, privacy, and two paid lines.",
     "Weaknesses: a new service whose reports must grow, a team of two, and contracts still to sign.",
     "Opportunities: a large mobile audience, hotel guests far from home, and other businesses after hotels.",
     "Threats: copycats, fraud, or a delayed parcel. Our response: hotels first, promotion in three areas, free reporting, and we measure every result.",
   ] },
-  organization: { speaker: "Houcine", lines: [
+  organization: { speaker: "Hocine", lines: [
     "The software produces the service: it does the repetitive work in under a second, and people only take the decisions. No stock, no premises.",
     "We are two founders. Abdelmounaim leads technology; I lead product and partners. Our partners are hotels, a courier, Chargily for payments, and Algerian hosting.",
     "We stay unpaid during the pilot. The company phase adds two developers, hotel support staff, and an accountant.",
   ] },
-  revenue: { speaker: "Houcine", lines: [
+  revenue: { speaker: "Hocine", lines: [
     "Our rule: reporting, searching and claiming are always free. Finders never pay, and hotels never pay.",
     "Our main revenue is the hotel courier return. From Oran to Algiers, the courier is passed on at cost; our fee is five hundred dinars, a hundred and fifty go to the hotel, and about three hundred and thirty-three stay with us.",
     "Our second line is the public platform: owners pay to unlock a suggested match. Two hundred dinars for one, five hundred for three, or twelve hundred for ten, paid by EDAHABIA or CIB card.",
   ] },
-  costs: { speaker: "Houcine", lines: [
+  costs: { speaker: "Hocine", lines: [
     "The pilot costs about eighteen thousand three hundred dinars a month: servers in Algeria, legal fees and basic marketing. The company phase costs about two hundred and fifty-nine thousand a month, mostly salaries.",
     "Over five years, the optimistic case builds almost fourteen million dinars. Even the pessimistic case turns positive in year five.",
     "To form the company, we need about two point two four million dinars, mostly six months of running costs. That is within the range of ANADE and the Startup Label.",
   ] },
-  breakeven: { speaker: "Houcine", lines: [
+  breakeven: { speaker: "Hocine", lines: [
     "When do we break even?",
     "Hotels carry the model. Each courier return leaves about three hundred and thirty-three dinars, so thirty-six partner hotels at two returns a month, or only six hotels at ten, cover the whole pilot.",
     "Unlocks add a second line: in the optimistic case, they cover the pilot from about seven hundred reports a month. The real lever is the number of returns per hotel, and the pilot measures it from the first hotels.",
   ] },
-  canvas: { speaker: "Houcine", lines: [
+  canvas: { speaker: "Hocine", lines: [
     "Here is the whole model on one page.",
     "Partners: hotels, a courier, Chargily, and Algerian hosts.",
     "Activities: running the platform and signing hotels.",
@@ -113,7 +113,7 @@ window.SPEECH = {
     "Costs: about eighteen thousand three hundred dinars a month for the pilot.",
     "And revenue: hotel deliveries first, then unlocks.",
   ] },
-  roadmap: { speaker: "Houcine", lines: [
+  roadmap: { speaker: "Hocine", lines: [
     "Our roadmap. Today, the prototype is built and measured.",
     "In year one, we sign our first hotels in Bouira, Algiers and Adrar, open the platform across Algeria, and start courier returns.",
     "Then we form the company, add cities and hotels, and offer the service to airports, stations and shopping centres.",

@@ -1,7 +1,7 @@
 /* Sabtou defense: slide content, shared by both versions.
  * Each slide's markup is its final state; motion.js animates towards it.
  * Numbers: the submitted thesis (December 2026) and the PowerPoint defense deck.
- * steps = number of clicks after the slide's entry. speaker: A = Abdelmounaim, H = Houcine.
+ * steps = number of clicks after the slide's entry. speaker: A = Abdelmounaim, H = Hocine.
  */
 (function () {
   const I = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${window.ICONS[n] || ""}</svg>`;
@@ -39,7 +39,7 @@
       <h1 class="cv-title"><span>Sabtou:</span> <span>An AI-Powered</span><br><span>Lost-and-Found</span> <span>Platform</span></h1>
       <div class="cv-sub">Entrepreneurial final-year project · Ministerial Order No. 1275</div>
       <div class="cv-people">
-        <div><span class="label">Presented by</span><b>GACEM Abdelmounaim</b><b>AITRAHMANE Houcine</b></div>
+        <div><span class="label">Presented by</span><b>GACEM Abdelmounaim</b><b>AITRAHMANE Hocine</b></div>
         <div><span class="label">Supervised by</span><b>DJOUABRI Abderazzak</b><span class="label" style="margin-top:22px">President of the jury</span><b>GHARBI AHCENE Houcine</b></div>
       </div>
     </div>
@@ -403,7 +403,7 @@
         <p><b>No stock, no premises:</b> objects never pass through us.</p></div>
       <div class="card og-team"><span class="chip-ic">${I("users-round")}</span><h3>The team</h3>
         <div class="og-person"><span class="og-av">GA</span><div><b>GACEM Abdelmounaim</b><span>Technology and operations: the platform, its AI, hosting, security, payments</span></div></div>
-        <div class="og-person"><span class="og-av">AH</span><div><b>AITRAHMANE Houcine</b><span>Product and community: interface, languages, moderation, hotel partners</span></div></div>
+        <div class="og-person"><span class="og-av">AH</span><div><b>AITRAHMANE Hocine</b><span>Product and community: interface, languages, moderation, hotel partners</span></div></div>
         <div class="tiny">Supervisor: DJOUABRI Abderazzak</div></div>
       <div class="card og-partners"><span class="chip-ic">${I("handshake")}</span><h3>Key partners</h3>
         <p><b>Hotels and a courier:</b> registers and guest returns</p><p><b>Hostarts, ICOSNET, Chargily:</b> servers in Algeria, payments in dinars</p><p><b>Institutions:</b> later, after validation</p></div>

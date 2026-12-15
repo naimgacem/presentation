@@ -39,7 +39,7 @@
     const sp = SPEECH[s.id], words = sp.lines.join(" ").split(/\s+/).length, sec = words / WPM * 60;
     const title = (s.title || (s.id === "cover" ? "Cover: Sabtou, an AI-powered lost-and-found platform" : s.eyebrow) || s.id).replace(/<[^>]+>/g, "");
     if (!s.appendix) { rows += `<tr><td>${i + 1}</td><td>${title}</td><td>${sp.speaker}</td><td class="n">${fmt(acc)}</td><td class="n">${fmt(sec)}</td></tr>`; by[sp.speaker] = (by[sp.speaker] || 0) + sec; acc += sec; }
-    html += `<div class="slide ${s.appendix ? "ap" : ""}"><div class="head"><span class="no">${i + 1}</span><span class="t">${title}</span>${sp.speaker ? `<span class="who ${sp.speaker === "Houcine" ? "H" : ""}">${sp.speaker}</span><span class="time">${fmt(sec)}</span>` : '<span class="time">appendix: only if asked</span>'}</div>`
+    html += `<div class="slide ${s.appendix ? "ap" : ""}"><div class="head"><span class="no">${i + 1}</span><span class="t">${title}</span>${sp.speaker ? `<span class="who ${sp.speaker === "Hocine" ? "H" : ""}">${sp.speaker}</span><span class="time">${fmt(sec)}</span>` : '<span class="time">appendix: only if asked</span>'}</div>`
       + sp.lines.map((l, k) => `<p>${k ? '<span class="cue">CLICK</span>' : ""}${l}</p>`).join("") + `</div>`;
   });
   document.getElementById("meta").textContent = `Main talk about ${fmt(acc)} at ${WPM} words a minute · ` + Object.entries(by).map(([k, v]) => `${k} ${fmt(v)}`).join(" · ") + " · the story of Amina and Karim is an illustrative example.";
