@@ -122,12 +122,12 @@
 .ar-packet { position: absolute; left: 0; top: 0; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; background: var(--gold); color: #fff; box-shadow: 0 0 0 8px color-mix(in srgb, var(--gold) 25%, transparent); opacity: 0; z-index: 3; }
 .ar-packet .pk { position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px; }
 .ar-packet .pk-ai, .ar-packet .pk-bell { opacity: 0; }
-.ar-status { position: absolute; left: 0; right: 0; top: 404px; display: flex; gap: 10px; justify-content: space-between; opacity: 0; }
+.ar-status { position: absolute; left: 0; right: 0; top: 394px; display: flex; gap: 10px; justify-content: space-between; opacity: 0; }
 .ar-status span { flex: 1; display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--muted); padding: 6px 12px; border-radius: 10px; }
 .ar-status i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; background: var(--line); color: var(--ink); flex: none; }
 .ar-status span.on { color: var(--ink); background: color-mix(in srgb, var(--gold) 16%, transparent); }
 .ar-status span.on i { background: var(--gold); color: #1a1205; }
-.ar-engine { margin-top: 0; }
+.ar-engine { margin-top: 4px; }
 .ar-engine .label { margin-bottom: 14px; }
 .ar-e { padding: 22px 24px; }
 .ar-e .badge { width: 42px; height: 42px; font-size: 20px; }
@@ -459,7 +459,8 @@
 .fl-b b { display: block; font-size: 25px; margin-bottom: 6px; }
 .fl-b span { font-size: 19px; line-height: 1.35; opacity: 0.85; }
 .fl-arrow { align-self: center; font-size: 30px; color: var(--muted); }
-.hs-row { display: grid; grid-template-columns: 1.15fr 0.9fr 0.72fr 1fr; gap: 26px; align-items: center; height: 100%; }
+.be-hotels .be-note { margin: 14px 0 0; font-size: 19px; color: var(--muted); }
+.hs-row { display: grid; grid-template-columns: 1.15fr 0.9fr 0.72fr 1fr; gap: 26px; align-items: start; margin-top: 40px; }
 .hs-c .shot img { max-height: 520px; object-fit: contain; }
 ul.small { padding-left: 24px; }
 ul.small li { margin-bottom: 10px; }

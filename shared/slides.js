@@ -482,7 +482,8 @@
         </div>
         <table class="tbl compact be-tbl"><tr><th>Partner hotels needed · returns per hotel each month</th><th class="n">2</th><th class="n">5</th><th class="n">10</th></tr>
           <tr><td>Pilot · 18,271 DZD a month</td><td class="n strong">36</td><td class="n">13</td><td class="n strong">6</td></tr>
-          <tr><td>Company · 259,074 DZD a month</td><td class="n">from 3</td><td class="n">383</td><td class="n">133</td></tr></table>
+          <tr><td>Company · 259,074 DZD a month</td><td class="n">not reached</td><td class="n">383</td><td class="n">133</td></tr></table>
+        <p class="tiny be-note">The company phase needs at least 3 returns per hotel each month (thesis Table 6.7).</p>
       </div>
       <div class="be-right">
         <div class="card be-unlocks"><span class="label accent">2 · Unlocks alone: reports a month to break even</span>
@@ -575,7 +576,7 @@
 
   const bins = [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0];
   const counts = [2, 9, 43, 41, 81, 109, 98, 102, 100, 78, 24, 6, 9, 8, 2, 0];
-  apx("calibration", 5, "Calibrating the photographs: unrelated photos count as no evidence", `
+  apx("calibration", 5, "Photo calibration: unrelated photos count as no evidence", `
     <div class="ca-wrap"><div class="ca-chart">${bins.map((b, i) => `<div class="ca-col"><div class="ca-bar ${b >= 0.65 ? "hi" : ""}" style="--h:${counts[i] / 120}"></div><span>${b.toFixed(2)}</span></div>`).join("")}
       <div class="ca-leg"><span><i></i>Below 0.65: counted as no evidence</span><span><i class="hi"></i>0.65 and above</span></div></div>
     <div class="ca-facts">${[["712", "pairs of photos from different reports, not confirmed matches"], ["0.578", "their median raw similarity"], ["31.9 %", "of them score 0.65 or more"], ["0.861–0.949", "the five pairs owners confirmed as the same object"]].map(([n, t]) => `<div><b class="num">${n}</b><span>${t}</span></div>`).join("")}

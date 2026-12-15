@@ -462,8 +462,8 @@
           <div class="card cs-ph"><span class="label">المرحلة 2 · الشركة</span><b class="num"><span data-count="259074">259,074</span> <small>دج شهريًا</small></b><p>مطوّران، موظف دعم، محاسب، خوادم جهوية</p></div>
         </div>
         <div class="card cs-five"><span class="label">توقعات خمس سنوات (المذكرة، الجدول 6.6)</span>
-          <div class="cs-five-row"><div><b class="num found">+ <span data-count="13.96" data-dec="2">13.96</span> مليون دج</b><span>المتفائل: السيولة المتراكمة في السنة 5</span></div>
-          <div><b class="num">≈ <span data-count="574000">574,000</span> دج</b><span>المتشائم: أقصى عبء على المؤسسَين؛ إيجابي في السنة 5</span></div></div></div>
+          <div class="cs-five-row"><div><b class="num found">+ <span data-count="13.96" data-dec="2">13.96</span> مليون دج</b><span>المتفائل: السيولة المتراكمة في السنة الخامسة</span></div>
+          <div><b class="num">≈ <span data-count="574000">574,000</span> دج</b><span>المتشائم: أقصى عبء على المؤسسَين؛ إيجابي في السنة الخامسة</span></div></div></div>
       </div>
       <div class="card cs-fin">
         <h3>تمويل مرحلة الشركة: <span class="accent">≈ 2.24 مليون دج</span></h3>
@@ -487,7 +487,8 @@
         </div>
         <table class="tbl compact be-tbl"><tr><th>الفنادق الشريكة اللازمة · الإرسالات لكل فندق شهريًا</th><th class="n">2</th><th class="n">5</th><th class="n">10</th></tr>
           <tr><td>التجربة · 18,271 دج شهريًا</td><td class="n strong">36</td><td class="n">13</td><td class="n strong">6</td></tr>
-          <tr><td>الشركة · 259,074 دج شهريًا</td><td class="n">من 3</td><td class="n">383</td><td class="n">133</td></tr></table>
+          <tr><td>الشركة · 259,074 دج شهريًا</td><td class="n">لا تتحقق</td><td class="n">383</td><td class="n">133</td></tr></table>
+        <p class="tiny be-note">تحتاج مرحلة الشركة إلى 3 إرسالات على الأقل لكل فندق شهريًا (المذكرة، الجدول 6.7).</p>
       </div>
       <div class="be-right">
         <div class="card be-unlocks"><span class="label accent">2 · فتح الاقتراحات وحده: البلاغات الشهرية اللازمة للتعادل</span>
@@ -558,7 +559,7 @@
     ["scoring", "كيف تُحسب نسبة الثقة في الاقتراح"], ["calibration", "معايرة الصور"], ["hoteltest", "المطابقة الفندقية على سجل تجريبي"],
     ["performance", "السرعة والذاكرة"], ["security", "الأمن والخصوصية"], ["infrastructure", "الخوادم في ثلاثة مستويات نشاط"],
     ["costdetail", "تكاليف التشغيل بالتفصيل"], ["forecast", "توقعات خمس سنوات"], ["risks", "المخاطر التشغيلية والاستجابة لها"],
-    ["phases", "مراحل إنجاز المشروع"], ["flow", "الخدمة خطوة بخطوة"], ["hotelscreens", "Sabtou Hotels كما بُنيت"],
+    ["phases", "مراحل إنجاز المشروع"], ["flow", "الخدمة خطوة بخطوة"], ["hotelscreens", "Sabtou للفنادق كما بُنيت"],
   ];
   S.push({
     id: "appendix", appendix: true, eyebrow: "الملحق", title: "تفاصيل داعمة", steps: 0,
@@ -646,13 +647,16 @@
     <div class="grid2" style="margin-top:34px"><div class="card"><h3>المنصة تتولى العمل المتكرر</h3><ul class="small"><li>تُمثّل كل بلاغ وصوره</li><li>تبحث في الطرف الآخر وتقيّم المرشحين</li><li>تُنبّه، تعيد المهام الفاشلة، وتكتب سجل التدقيق</li></ul></div>
     <div class="card"><h3>الناس يتخذون القرارات</h3><ul class="small"><li>أصحاب الأغراض يحكمون على الاقتراحات</li><li>المبلّغون يقبلون كل مطالبة أو يرفضونها</li><li>الفريق يُشرف على البلاغات والحسابات والنزاعات</li></ul></div></div>`);
 
-  apx("hotelscreens", 5, "Sabtou Hotels كما بُنيت", `<div class="hs-row">${[["hotel-item", "غرض في السجل مع فئته من الذكاء الاصطناعي (88 %، من الصورة)"], ["hotel-form", "طلب النزيل: الإقامة مع رقم الحجز، والمكان"], ["hotel-poster", "ملصق QR، مطبوع بثلاث لغات"], ["hotel-track-ar", "النزيل يتابع الطرد، هنا بالعربية"]].map(([f, c]) => `<div class="hs-c">${shot(f)}<div class="caption">${c}</div></div>`).join("")}</div>`);
+  apx("hotelscreens", 5, "Sabtou للفنادق كما بُنيت", `<div class="hs-row">${[["hotel-item", "غرض في السجل مع فئته من الذكاء الاصطناعي (88 %، من الصورة)"], ["hotel-form", "طلب النزيل: الإقامة مع رقم الحجز، والمكان"], ["hotel-poster", "ملصق QR، مطبوع بثلاث لغات"], ["hotel-track-ar", "النزيل يتابع الطرد، هنا بالعربية"]].map(([f, c]) => `<div class="hs-c">${shot(f)}<div class="caption">${c}</div></div>`).join("")}</div>`);
 
   // A number followed by a Latin unit ("1.2 GB", "24 ms", "2 × 8 GB") would be reordered by the
   // right-to-left text ("GB 1.2"): isolate it as left-to-right with invisible marks (LRI … PDI).
   // Marks, not tags, because the digit animations rewrite the text of these elements.
   const unit = /(\d[\d.,]*(?:\s?[×/]\s?\d[\d.,]*)*\s(?:ms|s|MB|GB|TB|vCPU)(?:\s?[×/]\s?\d[\d.,]*\s(?:ms|s|MB|GB|TB))?)(?![\w])/g;
   S.forEach((s) => { s.html = s.html.replace(unit, "\u2066$1\u2069"); });
+  // Ranges ("0.861–0.949", "60–85") keep their left-to-right order, as the jury reads them.
+  const range = /(?<![\d.,\u2066])(\d[\d.,]*–\d[\d.,]*)(?![\d.,])/g;
+  S.forEach((s) => { s.html = s.html.replace(range, "\u2066$1\u2069"); });
 
   S.forEach((s, i) => { s.speaker = s.appendix ? "" : (i >= 11 && i <= 20 ? "H" : "A"); });
   window.SLIDES = S;

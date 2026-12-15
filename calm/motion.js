@@ -79,6 +79,7 @@
     tl.to(m(3), { opacity: 1, x: 0, duration: 0.6 }).to(T.q(".pb-line i"), { scaleY: 1, duration: 0.6 }, "<");
     tl.to(T.qa(".pb-post"), { y: -184, duration: 1.4, ease: "power1.inOut" }, "<0.1");
     tl.to(m(2), { opacity: 0.45, duration: 0.6 }, "<0.6");
+    tl.to(T.q(".pb-feed"), { opacity: 0, duration: 0.6 }, "<0.8");
     T.step();
     // the channels fail
     tl.to(T.q(".pb-channels .label"), { opacity: 1, duration: 0.4 });
@@ -156,7 +157,7 @@
     const tl = T.tl;
     tl.from(T.q(".in-today"), { x: -60, opacity: 0, duration: 0.8 }, "body");
     tl.from(T.q(".in-sabtou"), { x: 60, opacity: 0, duration: 0.8 }, "body+=0.25");
-    tl.set(T.qa(".in-word"), { opacity: 0, x: -60 }, 0);
+    tl.set(T.qa(".in-word"), { opacity: 0, x: -60, yPercent: -50 }, 0);
     tl.set(T.qa(".in-ray, .in-out"), { drawSVG: "0%" }, 0);
     tl.set(T.qa(".in-core, .in-core-glow"), { scale: 0, transformOrigin: "50% 50%" }, 0);
     tl.set(T.q(".in-result"), { opacity: 0, x: -30 }, 0);

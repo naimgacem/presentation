@@ -182,7 +182,7 @@
     const tl = T.tl;
     tl.from(T.q(".in-today"), { x: -120, rotationY: 30, opacity: 0, transformPerspective: 1200, duration: 0.9 }, "body");
     tl.from(T.q(".in-sabtou"), { x: 120, rotationY: -30, opacity: 0, transformPerspective: 1200, duration: 0.9 }, "body+=0.2");
-    tl.set(T.qa(".in-word"), { opacity: 0 }, 0);
+    tl.set(T.qa(".in-word"), { opacity: 0, yPercent: -50 }, 0);
     tl.set(T.qa(".in-ray, .in-out"), { drawSVG: "0%" }, 0);
     tl.set(T.qa(".in-core, .in-core-glow"), { scale: 0, transformOrigin: "50% 50%" }, 0);
     tl.set(T.q(".in-result"), { opacity: 0, x: -40 }, 0);
@@ -318,7 +318,7 @@
     const c = document.createElement("i"); c.className = "comet"; road.appendChild(c);
     T.cleanup(() => c.remove());
     T.tl.set(c, { opacity: 0 }, 0);
-    T.tl.to(c, { opacity: 1, duration: 0.4 }, 2.2);
+    if (!T.reduced) T.tl.to(c, { opacity: 1, duration: 0.4 }, 2.2);
     T.loop(() => gsap.to(c, { duration: 6, repeat: -1, ease: "none", motionPath: { path, align: path, alignOrigin: [0.5, 0.5] } }));
     T.qa(".st-pin").forEach((p, i) => shock(T, p, 0.55 + i * 0.36, "rgba(143,227,182,0.8)", null, null, 0.6));
   };
