@@ -346,7 +346,7 @@
         <div class="cp-dot sabtou" style="left:76%;top:22%"><img src="${A("logo.png")}" alt="">Sabtou</div>
       </div>
       <div class="cp-list">
-        ${[["Social-media groups", "Posts scroll away; no index; the finder's contact is exposed"], ["Lost-property desks", "One private register each, in person; possible partners, not rivals"], ["Classified ads (Ouedkniss)", "Built for someone who already knows what to search for"], ["Trackers, “Find My”", "Must be bought and attached before the loss"], ["Doing nothing", "The most common choice, and it recovers nothing"]].map(([t, d]) => `<div class="cp-item"><b>${t}</b><span>${d}</span></div>`).join("")}
+        ${[["Social-media groups", "Posts scroll away; no index; the finder's contact is exposed"], ["Lost-property desks", "One private register each, in person; possible partners, not rivals"], ["Classified ads (Ouedkniss)", "Built for someone who already knows what to search for"], ["Trackers, “Find My device”", "Must be bought and attached before the loss"], ["Doing nothing", "The most common choice, and it recovers nothing"]].map(([t, d]) => `<div class="cp-item"><b>${t}</b><span>${d}</span></div>`).join("")}
         <div class="band cp-band">${I("target")}<span><b>Sabtou alone:</b> the system searches, for any object, with no preparation</span></div>
       </div>
     </div>`,
