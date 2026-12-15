@@ -512,7 +512,7 @@
     co: ["receipt", "Cost structure", ["Pilot ≈ 18,300 DZD a month: servers 12,938 · IFU and CASNOS 2,833 · marketing 2,500", "No AI provider fees · company ≈ 259,100 DZD a month"]],
     rv: ["coins", "Revenue streams", ["Main: courier at cost + 500 DZD per return, 150 to the hotel · ≈ 333 DZD left", "Second: unlocks, 200 · 500 · 1,200 DZD"]],
   };
-  const order = ["cs", "vp", "ch", "cr", "rv", "kr", "ka", "kp", "co"];
+  const order = ["kp", "ka", "kr", "vp", "cr", "ch", "cs", "co", "rv"];
   S.push({
     id: "canvas", part: 5, eyebrow: "18 — Business Model Canvas", title: "The whole model on one page", steps: 9,
     html: `<div class="bmc">${Object.entries(bmc).map(([k, [ic, t, items]]) => `
