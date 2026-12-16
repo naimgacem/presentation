@@ -88,10 +88,10 @@
       <div class="pb-story card">
         <div class="label accent">يوم في البويرة · مثال توضيحي</div>
         <div class="pb-line"><i></i></div>
-        <div class="pb-m" data-k="1"><div class="pb-time num">09:00</div><div class="pb-dot lost">${I("wallet")}</div><div class="pb-txt"><b>أمينة تُضيّع محفظتها</b> في وسط المدينة، وفيها بطاقة تعريفها وبطاقتها البنكية.</div></div>
-        <div class="pb-m" data-k="2"><div class="pb-time num">09:40</div><div class="pb-dot found">${I("camera")}</div><div class="pb-txt"><b>كريم يعثر عليها</b> وينشر صورتها في مجموعة على فيسبوك.</div>
+        <div class="pb-m" data-k="1"><div class="pb-time num">09:00</div><div class="pb-dot lost">${I("wallet")}</div><div class="pb-txt"><b>صابر يُضيّع محفظته</b> في وسط المدينة، وفيها بطاقة تعريفه وبطاقته البنكية.</div></div>
+        <div class="pb-m" data-k="2"><div class="pb-time num">09:40</div><div class="pb-dot found">${I("camera")}</div><div class="pb-txt"><b>ياسين يعثر عليها</b> وينشر صورتها في مجموعة على فيسبوك.</div>
           <div class="pb-feed"><div class="pb-post p3"></div><div class="pb-post p2"></div><div class="pb-post p1">${I("image")}<span>عُثر على محفظة سوداء قرب السوق</span></div></div></div>
-        <div class="pb-m" data-k="3"><div class="pb-time num">18:00</div><div class="pb-dot muted">${I("hourglass")}</div><div class="pb-txt"><b>غاب المنشور في الأسفل.</b> وأمينة ما زالت تسأل في مكتب المفقودات.</div></div>
+        <div class="pb-m" data-k="3"><div class="pb-time num">18:00</div><div class="pb-dot muted">${I("hourglass")}</div><div class="pb-txt"><b>غاب المنشور في الأسفل.</b> وصابر ما زال يسأل في مكتب المفقودات.</div></div>
       </div>
     </div>
     <div class="pb-channels">
@@ -109,12 +109,12 @@
     html: `
     <p class="lead so-lead">Sabtou موقع إلكتروني يُبلّغ فيه أي شخص عن غرض ضائع أو موجود في دقيقتين، من هاتفه. يقرأ ذكاؤه الاصطناعي كل بلاغ، كلماته وصوره، بالعربية أو الفرنسية أو الإنجليزية، ويقارنه بكل بلاغات الطرف الآخر.</p>
     <div class="so-stage">
-      <div class="card so-rep so-lost"><span class="pill lost-pill">${I("search")} ضائع</span><h3>محفظة جلدية سوداء</h3><p>أمينة · البويرة، وسط المدينة · 09:00</p><div class="so-photo">${I("wallet")}</div></div>
+      <div class="card so-rep so-lost"><span class="pill lost-pill">${I("search")} ضائع</span><h3>محفظة جلدية سوداء</h3><p>صابر · البويرة، وسط المدينة · 09:00</p><div class="so-photo">${I("wallet")}</div></div>
       <div class="so-mid">
         <svg class="so-ring" viewBox="0 0 200 200"><circle class="so-ring-bg" cx="100" cy="100" r="86"/><circle class="so-ring-fg" cx="100" cy="100" r="86"/></svg>
         <div class="so-match">${I("sparkles")}<b>تطابق مرجَّح</b><span>نفس الغرض، نفس المدينة، نفس اليوم، وصورة متشابهة</span></div>
       </div>
-      <div class="card so-rep so-found"><span class="pill found-pill">${I("hand-coins")} موجود</span><h3>محفظة داكنة فيها بطاقات</h3><p>كريم · البويرة، قرب السوق · 09:40</p><div class="so-photo">${I("camera")}</div></div>
+      <div class="card so-rep so-found"><span class="pill found-pill">${I("hand-coins")} موجود</span><h3>محفظة داكنة فيها بطاقات</h3><p>ياسين · البويرة، قرب السوق · 09:40</p><div class="so-photo">${I("camera")}</div></div>
     </div>
     <div class="so-alert band">${I("bell-ring")}<span><b>يُنبَّه الطرفان</b> مع ذكر الأسباب، وتبقى بيانات الاتصال سرية حتى يوافق من عثر على الغرض على المطالبة.</span></div>
     <div class="so-promises grid3">

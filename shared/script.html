@@ -42,7 +42,7 @@
     html += `<div class="slide ${s.appendix ? "ap" : ""}"><div class="head"><span class="no">${i + 1}</span><span class="t">${title}</span>${sp.speaker ? `<span class="who ${sp.speaker === "Hocine" ? "H" : ""}">${sp.speaker}</span><span class="time">${fmt(sec)}</span>` : '<span class="time">appendix: only if asked</span>'}</div>`
       + sp.lines.map((l, k) => `<p>${k ? '<span class="cue">CLICK</span>' : ""}${l}</p>`).join("") + `</div>`;
   });
-  document.getElementById("meta").textContent = `Main talk about ${fmt(acc)} at ${WPM} words a minute · ` + Object.entries(by).map(([k, v]) => `${k} ${fmt(v)}`).join(" · ") + " · the story of Amina and Karim is an illustrative example.";
+  document.getElementById("meta").textContent = `Main talk about ${fmt(acc)} at ${WPM} words a minute · ` + Object.entries(by).map(([k, v]) => `${k} ${fmt(v)}`).join(" · ") + " · the story of Saber and Yacine is an illustrative example.";
   document.getElementById("sum").innerHTML = `<tr><th>#</th><th>Slide</th><th>Speaker</th><th>Starts at</th><th>Length</th></tr>` + rows;
   document.getElementById("out").innerHTML = html;
   window.__ready = true;

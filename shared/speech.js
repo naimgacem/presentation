@@ -1,6 +1,6 @@
 /* Sabtou defense: the speech, one entry per slide, one line per step.
  * lines[0] is said while the slide enters; lines[k] after click k.
- * The story (Amina and Karim) is an illustrative example, not a real case.
+ * The story (Saber and Yacine) is an illustrative example, not a real case.
  * Every figure comes from the submitted thesis and the defense deck.
  */
 window.SPEECH = {
@@ -12,14 +12,14 @@ window.SPEECH = {
   ] },
   problem: { speaker: "Abdelmounaim", lines: [
     "So, the problem. Every day, people lose wallets, phones and papers, and others find them. Let me tell you one story.",
-    "At nine in the morning, Amina loses her wallet in Bouira city centre. Her ID card and her bank card are inside.",
-    "Forty minutes later, Karim finds it, and posts a photo in a Facebook group.",
-    "By six, the post has scrolled away. Amina never saw it.",
+    "At nine in the morning, Saber loses his wallet in Bouira city centre. His ID card and his bank card are inside.",
+    "Forty minutes later, Yacine finds it, and posts a photo in a Facebook group.",
+    "By six, the post has scrolled away. Saber never saw it.",
     "Every channel works alone: desks keep private registers, posts disappear, word of mouth stays local. Nobody compares the lost reports with the found reports. That is the gap we set out to close.",
   ] },
   solution: { speaker: "Abdelmounaim", lines: [
     "This is where Sabtou comes in: it does that comparison. Anyone reports a lost or found object in two minutes, from a phone, and our AI reads the words and the photos, in Arabic, French or English.",
-    "So Amina's report and Karim's report meet. The AI sees the same object, the same city, the same day, and a similar photo, and alerts both of them, with the reasons.",
+    "So Saber's report and Yacine's report meet. The AI sees the same object, the same city, the same day, and a similar photo, and alerts both of them, with the reasons.",
     "And three promises: it is free to report and search, it works on any phone with nothing to install, and contact details stay private until the finder approves. Let me show you how it works.",
   ] },
   how: { speaker: "Abdelmounaim", lines: [
@@ -40,7 +40,7 @@ window.SPEECH = {
     "That gives four things: meaning instead of keywords, three languages in one pool, photos as evidence, and every suggestion explained, with privacy until a verified claim.",
   ] },
   reward: { speaker: "Abdelmounaim", lines: [
-    "Why would Karim report? Because of a reward. But if owners chose the amount, an impostor could offer more, and claims would become an auction.",
+    "Why would Yacine report? Because of a reward. But if owners chose the amount, an impostor could offer more, and claims would become an auction.",
     "So there is no auction: one fixed amount per category, a thousand dinars for a phone, five hundred for a wallet. Money offers in messages are refused.",
     "The finder decides on evidence, not on the reward: who reported first, and the match score. The reward is paid in hand after the handover, with no commission. That covers the public platform. Now, our first business product.",
   ] },
@@ -115,7 +115,7 @@ window.SPEECH = {
     "To get there, we need three things: first hotels and users, a registered activity with live payments, and about two point two four million dinars. Abdelmounaim will now conclude.",
   ] },
   conclusion: { speaker: "Abdelmounaim", lines: [
-    "Thank you, Hocine. To conclude: Sabtou compares lost and found reports automatically, by meaning and by photo, in three languages. It is built and measured, and its model is clear: free for users and hotels, paid by hotel deliveries and unlocks. With Sabtou, Amina's and Karim's reports meet in under a second. We are ready for the pilot.",
+    "Thank you, Hocine. To conclude: Sabtou compares lost and found reports automatically, by meaning and by photo, in three languages. It is built and measured, and its model is clear: free for users and hotels, paid by hotel deliveries and unlocks. With Sabtou, Saber's and Yacine's reports meet in under a second. We are ready for the pilot.",
     "Thank you for your attention. We welcome your questions.",
   ] },
 

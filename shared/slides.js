@@ -80,10 +80,10 @@
       <div class="pb-story card">
         <div class="label accent">One day in Bouira · an example</div>
         <div class="pb-line"><i></i></div>
-        <div class="pb-m" data-k="1"><div class="pb-time num">09:00</div><div class="pb-dot lost">${I("wallet")}</div><div class="pb-txt"><b>Amina loses her wallet</b> in the city centre: her ID card and bank card are inside.</div></div>
-        <div class="pb-m" data-k="2"><div class="pb-time num">09:40</div><div class="pb-dot found">${I("camera")}</div><div class="pb-txt"><b>Karim finds it</b> and posts a photo in a Facebook group.</div>
+        <div class="pb-m" data-k="1"><div class="pb-time num">09:00</div><div class="pb-dot lost">${I("wallet")}</div><div class="pb-txt"><b>Saber loses his wallet</b> in the city centre: his ID card and bank card are inside.</div></div>
+        <div class="pb-m" data-k="2"><div class="pb-time num">09:40</div><div class="pb-dot found">${I("camera")}</div><div class="pb-txt"><b>Yacine finds it</b> and posts a photo in a Facebook group.</div>
           <div class="pb-feed"><div class="pb-post p3"></div><div class="pb-post p2"></div><div class="pb-post p1">${I("image")}<span>Found: a black wallet, near the market</span></div></div></div>
-        <div class="pb-m" data-k="3"><div class="pb-time num">18:00</div><div class="pb-dot muted">${I("hourglass")}</div><div class="pb-txt"><b>The post has scrolled away.</b> Amina is still asking at the lost-property desk.</div></div>
+        <div class="pb-m" data-k="3"><div class="pb-time num">18:00</div><div class="pb-dot muted">${I("hourglass")}</div><div class="pb-txt"><b>The post has scrolled away.</b> Saber is still asking at the lost-property desk.</div></div>
       </div>
     </div>
     <div class="pb-channels">
@@ -101,12 +101,12 @@
     html: `
     <p class="lead so-lead">Sabtou is a website where anyone reports a lost or a found object in two minutes, from a phone. Its AI reads every report, the words and the photos, in Arabic, French or English, and compares it with every report on the other side.</p>
     <div class="so-stage">
-      <div class="card so-rep so-lost"><span class="pill lost-pill">${I("search")} Lost</span><h3>Black leather wallet</h3><p>Amina · Bouira, city centre · 09:00</p><div class="so-photo">${I("wallet")}</div></div>
+      <div class="card so-rep so-lost"><span class="pill lost-pill">${I("search")} Lost</span><h3>Black leather wallet</h3><p>Saber · Bouira, city centre · 09:00</p><div class="so-photo">${I("wallet")}</div></div>
       <div class="so-mid">
         <svg class="so-ring" viewBox="0 0 200 200"><circle class="so-ring-bg" cx="100" cy="100" r="86"/><circle class="so-ring-fg" cx="100" cy="100" r="86"/></svg>
         <div class="so-match">${I("sparkles")}<b>A likely match</b><span>same object, same city, same day, a similar photo</span></div>
       </div>
-      <div class="card so-rep so-found"><span class="pill found-pill">${I("hand-coins")} Found</span><h3>Dark wallet with cards</h3><p>Karim · Bouira, near the market · 09:40</p><div class="so-photo">${I("camera")}</div></div>
+      <div class="card so-rep so-found"><span class="pill found-pill">${I("hand-coins")} Found</span><h3>Dark wallet with cards</h3><p>Yacine · Bouira, near the market · 09:40</p><div class="so-photo">${I("camera")}</div></div>
     </div>
     <div class="so-alert band">${I("bell-ring")}<span><b>Both people are alerted</b>, with the reasons. Contact details stay private until the finder approves the claim.</span></div>
     <div class="so-promises grid3">
