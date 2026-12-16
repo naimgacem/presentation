@@ -13,6 +13,7 @@
  *       O overview · P presenter window · B black · F fullscreen · M reduced motion
  *       K projector mode (stronger contrast, quieter background) · L English ⇄ Arabic
  *       T restart timer · A appendix · Esc close the overview
+ *       R back to where the talk was before a jump (number+Enter, overview, A, presenter "Go to slide")
  */
 (function () {
   "use strict";
@@ -182,6 +183,20 @@
     if (step < stepsOf(cur)) { step++; playTo(step); publish(); }
     else if (cur < SLIDES.length - 1) go(cur + 1, 0);
   }
+  // Jumps for questions: land on a slide fully built, and remember where the talk
+  // was, so R (or the presenter's "Back" button) returns there. Moving around
+  // inside the appendix keeps the first remembered place.
+  let jumpFrom = null;
+  function jump(i) {
+    if (i < 0 || i >= SLIDES.length || i === cur) return;
+    if (!jumpFrom || !SLIDES[cur].appendix) jumpFrom = { cur, step };
+    go(i, 0, { final: true });
+  }
+  function back() {
+    if (!jumpFrom) return;
+    const j = jumpFrom; jumpFrom = null;
+    go(j.cur, j.step);
+  }
   function prev() {
     if (busy) busy.progress(1);
     snap();
@@ -207,6 +222,7 @@
       nextTitle: SLIDES[cur + 1] ? (SLIDES[cur + 1].title || SLIDES[cur + 1].id) : "End",
       nextSpeaker: SLIDES[cur + 1] && SPEECH[SLIDES[cur + 1].id] ? SPEECH[SLIDES[cur + 1].id].speaker : "",
       timerStart: timer.start, deckUrl: location.href.split("#")[0],
+      returnTo: jumpFrom ? jumpFrom.cur : null,
     }, "*");
   }
   function openPresenter() {
@@ -224,6 +240,8 @@
       if (m.cmd === "timer") { timer.start = Date.now(); publish(); }
       if (m.cmd === "goto") go(m.index, 0);
       if (m.cmd === "show") go(m.index, 0, { final: true });
+      if (m.cmd === "jump") jump(m.index);
+      if (m.cmd === "return") back();
     }
   });
 
@@ -245,7 +263,7 @@
       wrap.appendChild(inner);
       cell.appendChild(wrap);
       cell.insertAdjacentHTML("beforeend", `<span>${i + 1}</span>`);
-      cell.onclick = () => { toggleOverview(); go(i, 0); };
+      cell.onclick = () => { toggleOverview(); jump(i); };
       overview.appendChild(cell);
     });
     document.body.appendChild(overview);
@@ -259,7 +277,7 @@
     if (MODE === "static") return;
     const k = e.key;
     if (/^[0-9]$/.test(k)) { typed += k; return; }
-    if (k === "Enter" && typed) { go(+typed - 1, 0); typed = ""; return; }
+    if (k === "Enter" && typed) { jump(+typed - 1); typed = ""; return; }
     typed = "";
     if (["ArrowRight", " ", "PageDown", "ArrowDown", "Enter"].includes(k)) { e.preventDefault(); if (!timer.start) timer.start = Date.now(); next(); }
     else if (["ArrowLeft", "PageUp", "ArrowUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
@@ -272,7 +290,8 @@
     else if (k === "f" || k === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
     else if (k === "m" || k === "M") { reduced = !reduced; document.body.classList.toggle("reduced", reduced); toast(reduced ? TXT.reduced : TXT.full); }
     else if (k === "t" || k === "T") { timer.start = Date.now(); toast(TXT.timer); publish(); }
-    else if (k === "a" || k === "A") go(MAIN, 0);
+    else if (k === "a" || k === "A") jump(MAIN);
+    else if (k === "r" || k === "R") back();
     else if (k === "l" || k === "L") switchLanguage();
     else if (k === "k" || k === "K") { setProjector(!document.body.classList.contains("projector")); toast(document.body.classList.contains("projector") ? TXT.projOn : TXT.projOff); }
   });
