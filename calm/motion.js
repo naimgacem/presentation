@@ -224,16 +224,30 @@
     T.cleanup(() => { big.firstChild.nodeValue = "500 "; });
   };
 
-  // 10 · Prototype: the screens, then the numbers.
-  M.prototype = (el, T) => {
-    const tl = T.tl;
-    tl.from(T.q(".pt-main"), { opacity: 0, y: 40, rotationY: 10, transformPerspective: 1600, duration: 0.9 }, "body");
-    rise(T, T.qa(".pt-item"), "body+=0.3", { stagger: 0.07, y: 20 });
-    rise(T, T.qa(".pt-minis > div"), "body+=0.7", { stagger: 0.15 });
-    tl.set(T.qa(".pt-kpis > div"), { opacity: 0, y: 40 }, 0);
-    T.step();
-    tl.to(T.qa(".pt-kpis > div"), { opacity: 1, y: 0, duration: 0.6, stagger: 0.12 });
-    K.count(T, T.q(".pt-kpis"), "<", 1.6);
+  // 10 · Prototype: one screenshot per slide. The Arabic report scrolls from its top to the match.
+  const pvScroll = (T, at) => {
+    const win = T.q(".pv-win"), img = win && win.querySelector("img");
+    if (!img) return;
+    const d = Math.max(0, img.offsetHeight - win.clientHeight);
+    // .pv-top (the home page) rests on its top: down through the page, then back up.
+    if (win.classList.contains("pv-top")) { T.tl.to(img, { y: -d, duration: 4.5, ease: "power1.inOut" }, at); T.tl.to(img, { y: 0, duration: 1.6, ease: "power2.inOut" }, ">0.6"); }
+    else T.tl.from(img, { y: d, duration: 6, ease: "power1.inOut" }, at);
+  };
+  M["pv-user"] = (el, T) => {
+    T.tl.from(T.q(".pv-frame"), { opacity: 0, y: 40, duration: 0.9 }, "body");
+    pvScroll(T, "body+=0.8");
+  };
+  M["pv-home"] = (el, T) => {
+    // Full screen: the page settles in, scrolls down through it, then returns to the hero.
+    const win = T.q(".pv-bleed"), img = win && win.querySelector("img");
+    if (!img) return;
+    const d = Math.max(0, img.offsetHeight - win.clientHeight);
+    T.tl.from(img, { opacity: 0, scale: 1.04, transformOrigin: "50% 0%", duration: 1.0, ease: "power2.out" }, 0);
+    T.tl.to(img, { y: -d, duration: 4.5, ease: "power1.inOut" }, 1.2);
+    T.tl.to(img, { y: 0, duration: 1.6, ease: "power2.inOut" }, ">0.6");
+  };
+  M["pv-hotel"] = M["pv-admin"] = (el, T) => {
+    T.tl.from(T.q(".pv-frame"), { opacity: 0, y: 40, duration: 0.9 }, "body");
   };
 
   // 11 · Results: bars grow; the hotel result follows.

@@ -8,7 +8,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
   body { display: grid; grid-template-columns: 1fr 440px; grid-template-rows: auto 1fr auto; height: 100vh; }
-  header { grid-column: 1 / 3; display: flex; align-items: center; gap: 20px; padding: 14px 22px; border-bottom: 1px solid var(--line); }
+  header { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; padding: 14px 22px; border-bottom: 1px solid var(--line); }
   .who { padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 18px; background: var(--mint); color: #062014; }
   .who.H { background: var(--gold); }
   .where { font-size: 18px; color: var(--muted); }
@@ -36,10 +36,22 @@
   .steps { display: flex; gap: 6px; flex-wrap: wrap; }
   .steps i { width: 22px; height: 8px; border-radius: 4px; background: var(--line); }
   .steps i.on { background: var(--mint); }
-  footer { grid-column: 1 / 3; display: flex; gap: 12px; padding: 12px 22px; border-top: 1px solid var(--line); align-items: center; }
+  footer { grid-column: 1 / -1; display: flex; gap: 12px; padding: 12px 22px; border-top: 1px solid var(--line); align-items: center; }
   button { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 12px 22px; font-size: 18px; cursor: pointer; }
   button.big { background: var(--mint); color: #062014; border: 0; font-weight: 700; }
   .hint { margin-left: auto; color: var(--muted); font-size: 14px; }
+  footer button { white-space: nowrap; padding: 12px 18px; }
+  @media (max-width: 1500px) { .hint { display: none; } }
+  /* Script only: the next-slide column is hidden; a thin line keeps the next title and the handover */
+  body.script-only { grid-template-columns: 1fr; }
+  body.script-only aside { display: none; }
+  .mini { display: none; grid-column: 1 / -1; align-items: center; gap: 16px; padding: 10px 34px; border-top: 1px solid var(--line); font-size: 18px; color: var(--muted); }
+  body.script-only .mini { display: flex; }
+  .mini b { color: var(--ink); font-weight: 600; }
+  .mini .ho { margin-left: auto; padding: 6px 12px; border-radius: 8px; background: rgba(226, 180, 80, 0.15); color: var(--gold); font-weight: 700; display: none; }
+  body { grid-template-rows: auto 1fr auto auto; }
+  body.script-only main { padding: 26px 60px; }
+  button.on { border-color: var(--mint); color: var(--mint); }
   button.ret { background: rgba(226, 180, 80, 0.18); color: var(--gold); border-color: rgba(226, 180, 80, 0.5); font-weight: 700; display: none; }
   /* Go to slide: a searchable list, on the laptop only */
   .picker { position: fixed; inset: 0; z-index: 10; background: rgba(5, 10, 8, 0.82); display: none; align-items: flex-start; justify-content: center; padding-top: 6vh; }
@@ -74,10 +86,11 @@
   <div class="nexttitle" id="nexttitle" dir="auto"></div>
   <div class="handover" id="handover"></div>
   <span class="label" style="margin-top:auto">Keys</span>
-  <div style="font-size:14px;color:var(--muted);line-height:1.6">→ / Space: next · ←: back · T: restart the timer<br><b style="color:var(--ink)">G</b>: go to any slide (for questions) · <b style="color:var(--ink)">R</b>: back to where you were<br>The deck window takes the same keys (and B for black, M for reduced motion, K for projector mode, L for Arabic).</div>
+  <div style="font-size:14px;color:var(--muted);line-height:1.6">→ / Space: next · ←: back · T: restart the timer<br><b style="color:var(--ink)">G</b>: go to any slide (for questions) · <b style="color:var(--ink)">R</b>: back to where you were · <b style="color:var(--ink)">N</b>: script only<br>The deck window takes the same keys (and B for black, M for reduced motion, K for projector mode, L for Arabic).</div>
 </aside>
+<div class="mini"><span>Next:</span><b id="mininext" dir="auto"></b><span class="ho" id="miniho"></span></div>
 <footer>
-  <button id="prev">← Back</button><button class="big" id="go">Next →</button><button id="reset">Restart timer</button><button id="pick">Go to slide… (G)</button><button class="ret" id="ret">↩ Back</button>
+  <button id="prev">← Back</button><button class="big" id="go">Next →</button><button id="reset">Restart timer</button><button id="pick">Go to slide… (G)</button><button id="only">Script only (N)</button><button class="ret" id="ret">↩ Back</button>
   <span class="hint">Keep this window on the laptop; show the deck window on the projector (F for fullscreen).</span>
 </footer>
 <div class="picker" id="picker"><div class="pk">
@@ -121,6 +134,8 @@
     const ho = document.getElementById("handover");
     if (s.step === s.steps && nsp && nsp.speaker && sp.speaker && nsp.speaker !== sp.speaker) { ho.style.display = "block"; ho.textContent = "Hand over to " + nsp.speaker; }
     else ho.style.display = "none";
+    document.getElementById("mininext").textContent = document.getElementById("nexttitle").textContent;
+    const mh = document.getElementById("miniho"); mh.style.display = ho.style.display === "block" ? "inline-block" : "none"; mh.textContent = ho.textContent;
   }
   function tick() {
     requestAnimationFrame(tick);
@@ -173,11 +188,23 @@
     else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(0, sel - 1); drawPicker(); }
   });
   document.getElementById("pick").onclick = openPicker;
+  // N: script only (remembered)
+  const onlyBtn = document.getElementById("only");
+  function setOnly(on) {
+    document.body.classList.toggle("script-only", on);
+    onlyBtn.classList.toggle("on", on);
+    onlyBtn.textContent = on ? "Show next slide (N)" : "Script only (N)";
+    try { localStorage.setItem("sabtou-script-only", on ? "1" : "0"); } catch {}
+    const now = document.querySelector(".line.now"); if (now) now.scrollIntoView({ block: "center" });
+  }
+  onlyBtn.onclick = () => setOnly(!document.body.classList.contains("script-only"));
+  try { setOnly(localStorage.getItem("sabtou-script-only") === "1"); } catch {}
   document.getElementById("ret").onclick = () => send("return");
   addEventListener("keydown", (e) => {
     if (picker.classList.contains("open")) return;
     if (e.key === "g" || e.key === "G") { e.preventDefault(); openPicker(); return; }
     if (e.key === "r" || e.key === "R") { send("return"); return; }
+    if (e.key === "n" || e.key === "N") { onlyBtn.click(); return; }
     if (["ArrowRight", " ", "PageDown", "ArrowDown", "Enter"].includes(e.key)) { e.preventDefault(); send("next"); }
     if (["ArrowLeft", "PageUp", "ArrowUp"].includes(e.key)) { e.preventDefault(); send("prev"); }
     if (e.key === "t" || e.key === "T") send("timer");

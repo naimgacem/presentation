@@ -278,17 +278,31 @@
     burst(T, T.qa(".ht-stop")[3], end - 0.9, 16, GOLD, 180, 32);
   };
 
-  // ── 10 · Prototype: screens fly in from depth; numbers roll ──
-  M.prototype = (el, T) => {
-    const tl = T.tl;
-    tl.from(T.q(".pt-main"), { opacity: 0, z: -800, rotationY: 30, transformPerspective: 1600, duration: 1.2, ease: "power3.out" }, "body");
-    tl.from(T.qa(".pt-item"), { opacity: 0, rotationX: -90, transformOrigin: "50% 0%", transformPerspective: 900, duration: 0.6, stagger: 0.07 }, "body+=0.4");
-    tl.from(T.qa(".pt-minis > div"), { opacity: 0, z: -500, transformPerspective: 1200, duration: 0.9, stagger: 0.15 }, "body+=0.8");
-    tl.set(T.qa(".pt-kpis > div"), { opacity: 0, y: 60, rotationX: -60 }, 0);
-    T.step();
-    const s1 = tl.duration();
-    tl.to(T.qa(".pt-kpis > div"), { opacity: 1, y: 0, rotationX: 0, transformPerspective: 900, duration: 0.7, stagger: 0.12, ease: "back.out(1.5)" }, s1);
-    T.qa(".pt-kpis b").forEach((b, i) => scramble(T, b.querySelector("[data-count]") || b, s1 + 0.1 + i * 0.12, 1.1));
+  // ── 10 · Prototype: one screenshot per slide, flown in from depth ──
+  // The Arabic report then scrolls from its top down to the confirmed match;
+  // the other two get a slow push-in.
+  const pvIn = (T) => T.tl.from(T.q(".pv-frame"), { opacity: 0, z: -700, rotationX: 12, transformPerspective: 1600, duration: 1.2, ease: "power3.out" }, "body");
+  M["pv-user"] = (el, T) => {
+    pvIn(T);
+    const win = T.q(".pv-win"), img = win && win.querySelector("img");
+    if (!img) return;
+    const d = Math.max(0, img.offsetHeight - win.clientHeight);
+    // .pv-top (the home page) rests on its top: down through the page, then back up.
+    if (win.classList.contains("pv-top")) { T.tl.to(img, { y: -d, duration: 4.5, ease: "power1.inOut" }, "body+=1.3"); T.tl.to(img, { y: 0, duration: 1.6, ease: "power2.inOut" }, ">0.6"); }
+    else T.tl.from(img, { y: d, duration: 6, ease: "power1.inOut" }, "body+=1.1");
+  };
+  M["pv-home"] = (el, T) => {
+    // Full screen: the page settles in, scrolls down through it, then returns to the hero.
+    const win = T.q(".pv-bleed"), img = win && win.querySelector("img");
+    if (!img) return;
+    const d = Math.max(0, img.offsetHeight - win.clientHeight);
+    T.tl.from(img, { opacity: 0, scale: 1.04, transformOrigin: "50% 0%", duration: 1.0, ease: "power2.out" }, 0);
+    T.tl.to(img, { y: -d, duration: 4.5, ease: "power1.inOut" }, 1.2);
+    T.tl.to(img, { y: 0, duration: 1.6, ease: "power2.inOut" }, ">0.6");
+  };
+  M["pv-hotel"] = M["pv-admin"] = (el, T) => {
+    pvIn(T);
+    T.tl.fromTo(T.q(".pv-frame"), { scale: 1 }, { scale: 1.025, duration: 6, ease: "none" }, "body+=1.2");
   };
 
   // ── 11 · Results: bars shoot up, numbers roll like a scoreboard ──
@@ -475,7 +489,7 @@
   let lens = null;
   const MOOD = {
     cover: [0.95, 1], conclusion: [0.85, 1],
-    architecture: [0.3, 0.2], prototype: [0.35, 0.3], results: [0.35, 0.3], market: [0.3, 0.2], competition: [0.3, 0.2],
+    architecture: [0.3, 0.2], "pv-home": [0.3, 0.2], "pv-user": [0.3, 0.2], "pv-hotel": [0.3, 0.2], "pv-admin": [0.3, 0.2], results: [0.35, 0.3], market: [0.3, 0.2], competition: [0.3, 0.2],
     swot: [0.25, 0.15], organization: [0.25, 0.15], revenue: [0.25, 0.15], costs: [0.22, 0.12], breakeven: [0.22, 0.12], canvas: [0.2, 0.1],
   };
   window.STAGE = {

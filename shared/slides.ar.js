@@ -267,27 +267,23 @@
     </div>`,
   });
 
-  // ── 10 · Prototype ─────────────────────────────────────────────────────────
+  // ── 10 · Prototype: one screenshot per slide ───────────────────────────
   S.push({
-    id: "prototype", part: 3, eyebrow: "08 — النموذج الأولي", title: "النموذج الأولي يُنجز الدورة كاملة، بثلاث لغات", steps: 1,
-    html: `
-    <div class="pt-wrap">
-      <div class="pt-main"><div class="shot browser pt-ar"><img src="${A("shot-arabic.png")}" alt=""></div><div class="caption">الواجهة بالعربية، من اليمين إلى اليسار</div></div>
-      <div class="pt-side">
-        <div class="label">ما يعمل اليوم</div>
-        <div class="pt-list">
-          ${[["file-text", "بلاغات مع صور"], ["scan-search", "مطابقة ذكية وتنبيهات"], ["handshake", "المطالبة، التسليم، المكافأة"], ["wallet", "باقات الرصيد والدفع"], ["shield-check", "الإشراف وسجل التدقيق"], ["building-2", "Sabtou Hotels"]].map(([ic, t]) => `<div class="pt-item">${I(ic)}<span>${t}</span></div>`).join("")}
-        </div>
-        <div class="pt-minis"><div><div class="shot pt-mini"><img src="${A("shot-locked.png")}" alt=""></div><div class="caption">اقتراح مقفل: تظهر نسبة الثقة أولًا</div></div>
-        <div><div class="shot pt-mini"><img src="${A("shot-admin-full.png")}" alt=""></div><div class="caption">لوحة الإدارة</div></div></div>
-      </div>
-    </div>
-    <div class="pt-kpis">
-      <div><b class="num" data-count="285">285</b><span>اختبارًا آليًا</span></div>
-      <div><b class="num" data-count="113">113</b><span>مسارًا في الواجهة البرمجية</span></div>
-      <div><b class="num">≈ <span data-count="43000">43,000</span></b><span>سطر برمجي</span></div>
-      <div><b class="num" data-count="0">0</b><span>رسوم ترخيص: مفتوح المصدر</span></div>
-    </div>`,
+    id: "pv-home", part: 3, dark: true, nofoot: true, cls: "notitle fullbleed", steps: 0,
+    // The home page itself, full screen, in dark mode: it scrolls down, then comes back to its top.
+    html: `<div class="pv-win pv-top pv-bleed"><img src="${A("shot-home-dark.png")}" alt=""></div>`,
+  });
+  S.push({
+    id: "pv-user", part: 3, eyebrow: "08 — النموذج الأولي", title: "بلاغ واحد بالعربية: تفاصيله، مكافأته، مطالباته وتطابقه", steps: 0,
+    html: `<div class="pv"><div class="shot browser pv-frame pv-scroll"><div class="pv-win"><img src="${A("shot-ar-report.png")}" alt=""></div></div></div>`,
+  });
+  S.push({
+    id: "pv-hotel", part: 3, eyebrow: "08 — النموذج الأولي", title: "سجل الفندق: كل غرض، بصورته وحالته وأجله", steps: 0,
+    html: `<div class="pv"><div class="shot browser pv-frame" style="aspect-ratio: 1440 / 900"><img src="${A("shot-hotel-register.png")}" alt=""></div></div>`,
+  });
+  S.push({
+    id: "pv-admin", part: 3, eyebrow: "08 — النموذج الأولي", title: "لوحة الإدارة: المنصة كلها في شاشة واحدة", steps: 0,
+    html: `<div class="pv"><div class="shot browser pv-frame" style="aspect-ratio: 1440 / 700"><img src="${A("shot-admin-full.png")}" alt=""></div></div>`,
   });
 
   // ── 11 · Results ───────────────────────────────────────────────────────────

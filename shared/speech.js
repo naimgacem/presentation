@@ -5,60 +5,68 @@
  */
 window.SPEECH = {
   cover: { speaker: "Abdelmounaim", lines: [
-    "Good morning, Mister President, and honourable members of the jury. I am Abdelmounaim Gacem, and with Hocine Aitrahmane we present our master's thesis, supervised by Mister Djouabri Abderazzak. Our project is Sabtou: a platform that helps people in Algeria get back what they lost, and return what they found.",
+    "Good morning, Mister President, and honourable members of the jury. I am Abdelmounaim Gacem; with Hocine Aitrahmane, we present our master's thesis, supervised by Mister Djouabri Abderazzak: Sabtou, an AI-powered lost-and-found platform for Algeria.",
   ] },
   outline: { speaker: "Abdelmounaim", lines: [
-    "We will go in six parts. First, the problem and our solution. Second, the system. Third, the prototype and its results. Then Hocine takes you through the market, the business model, and the roadmap. Let's start with the problem.",
+    "Six parts. I present the problem, the system and the prototype; Hocine, the market, the business model and the roadmap. Let's start with the problem.",
   ] },
   problem: { speaker: "Abdelmounaim", lines: [
-    "So, the problem. Every day, people lose wallets, phones and papers, and others find them. Let me tell you one story.",
-    "At nine in the morning, Saber loses his wallet in Bouira city centre. His ID card and his bank card are inside.",
-    "Forty minutes later, Yacine finds it, and posts a photo in a Facebook group.",
-    "By six, the post has scrolled away. Saber never saw it.",
-    "Every channel works alone: desks keep private registers, posts disappear, word of mouth stays local. Nobody compares the lost reports with the found reports. That is the gap we set out to close.",
+    "So, the problem: people lose things, and others find them. One day in Bouira.",
+    "Nine o'clock: Saber loses his wallet in the city centre, with his ID and bank cards.",
+    "Nine forty: Yacine finds it and posts a photo in a Facebook group.",
+    "Six in the evening: the post has scrolled away. Saber is still asking at the lost-property desk.",
+    "Nobody compares the two reports. That is the gap we set out to close.",
   ] },
   solution: { speaker: "Abdelmounaim", lines: [
-    "This is where Sabtou comes in: it does that comparison. Anyone reports a lost or found object in two minutes, from a phone, and our AI reads the words and the photos, in Arabic, French or English.",
-    "So Saber's report and Yacine's report meet. The AI sees the same object, the same city, the same day, and a similar photo, and alerts both of them, with the reasons.",
-    "And three promises: it is free to report and search, it works on any phone with nothing to install, and contact details stay private until the finder approves. Let me show you how it works.",
+    "This is where Sabtou comes in. You report in two minutes, from a phone; the AI reads the words and the photos, in three languages, and compares them with the other side.",
+    "Saber's wallet and Yacine's: a likely match, same object, same city, same day. Both are alerted, with the reasons.",
+    "Let me show you how it works.",
   ] },
   how: { speaker: "Abdelmounaim", lines: [
-    "Here is the full cycle, on the real screens of our prototype.",
-    "One: the owner reports the object: what, where, when, and photos if there are any.",
-    "Two: the AI compares it with every found report and suggests the best ones. Here, eighty-four percent, with the reasons: same category, same colour, same place.",
-    "Three: the owner claims the object by answering a question that only the real owner can answer.",
-    "Four: the finder checks the answer and approves. Only then are contacts shared, for a handover in a public place. Now, what happens behind the screens?",
+    "From a report to a returned object, in four steps.",
+    "One: report the object, the place, the date, and photos.",
+    "Two: the AI suggests the best matches, with a confidence and the reasons.",
+    "Three: the owner claims it by answering the finder's question.",
+    "Four: the finder approves; only then are contacts shared. Now, behind the screens.",
   ] },
   architecture: { speaker: "Abdelmounaim", lines: [
-    "Four parts: a website in three languages, a server, one database, and an AI worker in the background.",
-    "Follow one report: the server saves it, queues a job, and the AI worker processes it and writes the result back.",
-    "The engine turns text and photos into numbers, picks possible matches, and scores each from zero to a hundred: shown from fifty-five, both people alerted from seventy. Two free, pre-trained models: no fee per request.",
+    "A web platform, with the AI working in the background.",
+    "A new report is saved and queued, and the AI worker processes it in the background.",
+    "The matching engine reads, finds candidates, and scores each pair from zero to a hundred percent: shown from fifty-five, both alerted from seventy. Two free models: no fee per request.",
   ] },
   innovation: { speaker: "Abdelmounaim", lines: [
-    "This brings us to the key question: what is new? Today, the person who lost something does all the searching. With Sabtou, the system searches for them: all reports, all the time.",
-    "The key is meaning. A report in Arabic, one in French and one in English say the same thing, and our model places them in the same spot, so they can be matched.",
-    "That gives four things: meaning instead of keywords, three languages in one pool, photos as evidence, and every suggestion explained, with privacy until a verified claim.",
+    "The innovation: the system searches, not the citizen. Today, people search desk by desk, post by post. With Sabtou, the system searches all the reports, all the time.",
+    "One meaning, one place: Arabic, French and English reports land together, so they can be matched.",
+    "Meaning, not keywords; photos as evidence; every suggestion explained.",
   ] },
   reward: { speaker: "Abdelmounaim", lines: [
-    "Why would Yacine report? Because of a reward. But if owners chose the amount, an impostor could offer more, and claims would become an auction.",
-    "So there is no auction: one fixed amount per category, a thousand dinars for a phone, five hundred for a wallet. Money offers in messages are refused.",
-    "The finder decides on evidence, not on the reward: who reported first, and the match score. The reward is paid in hand after the handover, with no commission. That covers the public platform. Now, our first business product.",
+    "Why would Yacine report? For a reward. But if owners chose the amount, claims would become an auction: a thousand dinars against a thousand and twenty.",
+    "So, no auction: one fixed amount per category.",
+    "Hidden until the finder approves, and paid in hand after the handover, with no commission. That covers the public platform; now, our first business product.",
   ] },
   hotels: { speaker: "Abdelmounaim", lines: [
-    "It runs on the same engine: Sabtou Hotels. Each hotel keeps a private register, and the AI ranks its items for the staff.",
-    "First, a guest scans the QR poster and fills one form, without an account: the stay, the booking ID number, the item.",
-    "Then the AI searches only that hotel's register, and it also uses the stay dates and the room.",
-    "Next, the staff check the booking and the ID, and approve.",
-    "Finally, the guest collects it free at reception, or pays the courier plus five hundred dinars, in advance by card. A hundred and fifty go to the hotel; the hotel pays nothing.",
+    "Sabtou Hotels: a private register for each hotel.",
+    "First, the guest scans the QR poster and fills one form, with no account.",
+    "Then the AI searches that hotel only, using the stay dates and the room.",
+    "Next, staff check the booking and the ID.",
+    "Finally, the item comes back at reception, or by courier.",
   ] },
-  prototype: { speaker: "Abdelmounaim", lines: [
-    "And all of this is already built: reports, AI matching and alerts, claims and the reward, payments, moderation, and Sabtou Hotels, in three languages. Here it is in Arabic, right to left.",
-    "Behind it: two hundred and eighty-five automated tests, a hundred and thirteen API routes, about forty-three thousand lines of code, and no licence fees, because the stack is open source.",
+  "pv-home": { speaker: "Abdelmounaim", lines: [
+    "And all of this is built. The home page: search, or report in two minutes.",
+  ] },
+  "pv-user": { speaker: "Abdelmounaim", lines: [
+    "One report, in Arabic: its details, the reward, the claims, and the confirmed match, with its reasons.",
+  ] },
+  "pv-hotel": { speaker: "Abdelmounaim", lines: [
+    "A hotel's register: every item, with its photo, its status and its deadline.",
+  ] },
+  "pv-admin": { speaker: "Abdelmounaim", lines: [
+    "And the administration console: accounts, reports, recoveries, payments and the AI queue, on one screen.",
   ] },
   results: { speaker: "Abdelmounaim", lines: [
-    "Built, and measured. Here are our results.",
-    "Twelve objects, each described in Arabic, French and English: our multilingual model found the right object first in all seventy-two searches. An English-only model found twenty-three.",
-    "On a test hotel register of thirty items, the right item came first for twenty-two of twenty-four guest requests, with no false alert. A report is processed in about six-tenths of a second, on a laptop with no graphics card. So the technology works. Can it become a business? Hocine will take it from here.",
+    "Built, and measured.",
+    "Twelve objects, each in three languages: our model found the right one first in all seventy-two searches; an English-only model, in twenty-three.",
+    "Twenty-two of twenty-four hotel requests: the right item first, with no false alert, in under a second. So the technology works. Can it become a business? Hocine will take it from here.",
   ] },
   market: { speaker: "Hocine", lines: [
     "Thank you, Abdelmounaim. Let's start with the market. Algeria has thirty-six point two million internet users.",
@@ -115,7 +123,7 @@ window.SPEECH = {
     "To get there, we need three things: first hotels and users, a registered activity with live payments, and about two point two four million dinars. Abdelmounaim will now conclude.",
   ] },
   conclusion: { speaker: "Abdelmounaim", lines: [
-    "Thank you, Hocine. To conclude: Sabtou compares lost and found reports automatically, by meaning and by photo, in three languages. It is built and measured, and its model is clear: free for users and hotels, paid by hotel deliveries and unlocks. With Sabtou, Saber's and Yacine's reports meet in under a second. We are ready for the pilot.",
+    "Thank you, Hocine. To conclude: a clear idea, one shared pool where reports are compared automatically, by meaning and by photo; built and measured; and a clear business model. We are ready for the pilot.",
     "Thank you for your attention. We welcome your questions.",
   ] },
 

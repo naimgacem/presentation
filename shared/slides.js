@@ -261,27 +261,23 @@
     </div>`,
   });
 
-  // ── 10 · Prototype ─────────────────────────────────────────────────────────
+  // ── 10 · Prototype: one screenshot per slide ───────────────────────────
   S.push({
-    id: "prototype", part: 3, eyebrow: "08 — Prototype", title: "The prototype runs the whole cycle, in three languages", steps: 1,
-    html: `
-    <div class="pt-wrap">
-      <div class="pt-main"><div class="shot browser pt-ar"><img src="${A("shot-arabic.png")}" alt=""></div><div class="caption">The interface in Arabic, written right to left</div></div>
-      <div class="pt-side">
-        <div class="label">What works today</div>
-        <div class="pt-list">
-          ${[["file-text", "Reports with photos"], ["scan-search", "AI matching and alerts"], ["handshake", "Claims, handover, reward"], ["wallet", "Credit packs and payment"], ["shield-check", "Moderation and audit log"], ["building-2", "Sabtou Hotels"]].map(([ic, t]) => `<div class="pt-item">${I(ic)}<span>${t}</span></div>`).join("")}
-        </div>
-        <div class="pt-minis"><div><div class="shot pt-mini"><img src="${A("shot-locked.png")}" alt=""></div><div class="caption">A locked suggestion: the confidence is shown first</div></div>
-        <div><div class="shot pt-mini"><img src="${A("shot-admin-full.png")}" alt=""></div><div class="caption">Administration console</div></div></div>
-      </div>
-    </div>
-    <div class="pt-kpis">
-      <div><b class="num" data-count="285">285</b><span>automated tests</span></div>
-      <div><b class="num" data-count="113">113</b><span>API routes</span></div>
-      <div><b class="num">≈ <span data-count="43000">43,000</span></b><span>lines of code</span></div>
-      <div><b class="num" data-count="0">0</b><span>licence fees: open source</span></div>
-    </div>`,
+    id: "pv-home", part: 3, dark: true, nofoot: true, cls: "notitle fullbleed", steps: 0,
+    // The home page itself, full screen, in dark mode: it scrolls down, then comes back to its top.
+    html: `<div class="pv-win pv-top pv-bleed"><img src="${A("shot-home-dark.png")}" alt=""></div>`,
+  });
+  S.push({
+    id: "pv-user", part: 3, eyebrow: "08 — Prototype", title: "One report, in Arabic: its details, reward, claims and match", steps: 0,
+    html: `<div class="pv"><div class="shot browser pv-frame pv-scroll"><div class="pv-win"><img src="${A("shot-ar-report.png")}" alt=""></div></div></div>`,
+  });
+  S.push({
+    id: "pv-hotel", part: 3, eyebrow: "08 — Prototype", title: "A hotel's register: every item, its photo, its status, its deadline", steps: 0,
+    html: `<div class="pv"><div class="shot browser pv-frame" style="aspect-ratio: 1440 / 900"><img src="${A("shot-hotel-register.png")}" alt=""></div></div>`,
+  });
+  S.push({
+    id: "pv-admin", part: 3, eyebrow: "08 — Prototype", title: "The administration console: the whole platform on one screen", steps: 0,
+    html: `<div class="pv"><div class="shot browser pv-frame" style="aspect-ratio: 1440 / 700"><img src="${A("shot-admin-full.png")}" alt=""></div></div>`,
   });
 
   // ── 11 · Results ───────────────────────────────────────────────────────────
